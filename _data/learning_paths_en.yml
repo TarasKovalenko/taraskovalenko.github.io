@@ -45,6 +45,7 @@
   level: Emerging
   accent: ai
   posts:
+    - llm-for-developers
     - model-context-protocol
     - ai-agent-threat-model
     - secure-mcp-oauth-aspnet-core
