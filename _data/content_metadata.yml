@@ -94,3 +94,7 @@ github-stacked-prs:
   level: Intermediate
   scope: Git, GitHub, code review workflow
   status: Evergreen concept
+llm-for-developers:
+  level: Beginner
+  scope: LLM, AI coding tools
+  status: Fast-moving
