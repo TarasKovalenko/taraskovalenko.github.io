@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/MiniHarness/MiniHarness.csproj" />
+  <Project Path="tests/MiniHarness.Tests/MiniHarness.Tests.csproj" />
+</Solution>

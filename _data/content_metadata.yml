@@ -98,3 +98,7 @@ llm-for-developers:
   level: Beginner
   scope: LLM, AI coding tools
   status: Fast-moving
+what-is-harness:
+  level: Beginner
+  scope: AI agents, harness, Microsoft.Extensions.AI
+  status: Fast-moving

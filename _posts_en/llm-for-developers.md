@@ -108,7 +108,7 @@ flowchart LR
     P -->|done| Y
 ```
 
-The program around the model is called a harness. It'll get its own article, where we'll build one.
+The program around the model is called a harness. It has [its own article](/en/posts/what-is-harness/){:target="_blank" rel="noopener"}, where we build one.
 
 ## One bug, two ways
 
