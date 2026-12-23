@@ -319,7 +319,7 @@ The harness isn't to blame here: it brought the model the right file, and the mo
 
 Next to Claude Code or Codex, our harness is a bike without pedals. It can't edit files or run commands, it doesn't ask for permission because there's nothing to ask about yet, it doesn't compact the history, and it knows nothing about `CLAUDE.md` or `AGENTS.md`. No skills or hooks either.
 
-Each of these is a separate engineering problem, and each will get its own article. The next one adds editing, running commands and asking for permission. That's where it becomes clear why real agents have so many safety settings.
+Each of these is a separate engineering problem, and each will get its own article. [The next one](/en/posts/harness-edits-and-permissions/){:target="_blank" rel="noopener"} adds editing, running commands and asking for permission. That's where it becomes clear why real agents have so many safety settings.
 
 ## Conclusion
 
