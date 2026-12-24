@@ -317,7 +317,7 @@ Our example has no sandbox. So don't run it on code you don't trust, and if you 
 
 Giving the model hands turned out to be easy: two methods and some care. Deciding what those hands may do, and not taking their word for it when they say "done", is a lot more work.
 
-The rule I'm taking from this: anything that must happen is done by code. Bans, approvals, running the tests. The prompt keeps the wishes, and the model will grant them when it's in the mood. Our check after an edit is, by the way, a small homemade hook, and real hooks will get their own article too.
+The rule I'm taking from this: anything that must happen is done by code. Bans, approvals, running the tests. The prompt keeps the wishes, and the model will grant them when it's in the mood. Our check after an edit is, by the way, a small homemade hook, and real ones have [their own article](/en/posts/agent-hooks/){:target="_blank" rel="noopener"}.
 
 For now, our agent can fix a bug, ask for permission and get its hand slapped. Not a bad first week for an intern.
 

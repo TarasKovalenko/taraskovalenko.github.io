@@ -102,6 +102,10 @@ what-is-harness:
   level: Beginner
   scope: AI agents, harness, Microsoft.Extensions.AI
   status: Fast-moving
+agent-hooks:
+  level: Intermediate
+  scope: AI agents, hooks, Claude Code
+  status: Fast-moving
 harness-edits-and-permissions:
   level: Intermediate
   scope: AI agents, harness, permissions, Microsoft.Extensions.AI

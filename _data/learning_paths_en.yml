@@ -48,6 +48,7 @@
     - llm-for-developers
     - what-is-harness
     - harness-edits-and-permissions
+    - agent-hooks
     - model-context-protocol
     - ai-agent-threat-model
     - secure-mcp-oauth-aspnet-core
