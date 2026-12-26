@@ -235,7 +235,7 @@ And if you'd like to start with something safe, set up [a notification for when 
 
 ## Conclusion
 
-If you're writing the same request in `CLAUDE.md` for the third time, now in capital letters, try writing a hook. Leave the prompt for things that take some thinking.
+If you're writing the same request in `CLAUDE.md` for the third time, now in capital letters, try writing a hook. Leave the prompt for things that take some thinking. And if it's half a page of instructions, it belongs in a [skill](/en/posts/agent-skills/){:target="_blank" rel="noopener"}.
 
 Just break it yourself before you trust it, and see what happens. A door closer that fell off is worse than the note, because at least nobody relies on the note.
 
