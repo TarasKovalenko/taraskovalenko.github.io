@@ -1,0 +1,3 @@
+<Project>
+  <!-- Same here: the sandbox does not let MSBuild read the parent folder. -->
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="project.sb" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="SandboxRunner.Tests" />
+  </ItemGroup>
+</Project>

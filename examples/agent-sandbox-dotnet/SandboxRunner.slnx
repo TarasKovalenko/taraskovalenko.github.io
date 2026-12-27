@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/SandboxRunner/SandboxRunner.csproj" />
+  <Project Path="tests/SandboxRunner.Tests/SandboxRunner.Tests.csproj" />
+</Solution>

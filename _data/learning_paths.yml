@@ -50,6 +50,7 @@
     - harness-edits-and-permissions
     - agent-hooks
     - agent-skills
+    - agent-sandbox
     - model-context-protocol
     - ai-agent-threat-model
     - secure-mcp-oauth-aspnet-core

@@ -1,0 +1,9 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/dotnet:3-10.0",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/coffee-shop,type=bind",
+  "workspaceFolder": "/workspaces/coffee-shop"
+}
