@@ -1,0 +1,29 @@
+(version 1)
+(allow default)
+
+; Write only to the project and to the temporary folder.
+(deny file-write*)
+(allow file-write*
+    (subpath (param "PROJECT"))
+    (subpath (param "TMP"))
+    (literal "/dev/null"))
+
+; Do not read the home folder or the folders next to the project.
+; The project itself, the .NET SDK and the packages are fine.
+(deny file-read-data
+    (subpath (param "HOME"))
+    (subpath (param "PARENT")))
+(allow file-read-data
+    (literal (param "HOME"))
+    (subpath (param "PROJECT"))
+    (subpath (param "DOTNET"))
+    (subpath (string-append (param "HOME") "/.dotnet"))
+    (subpath (string-append (param "HOME") "/.nuget")))
+
+; "dotnet test" talks to its own processes through localhost. Nobody else.
+(deny network*)
+(allow network-bind network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
+(allow network*
+    (local unix-socket (subpath (param "TMP")))
+    (remote unix-socket (subpath (param "TMP"))))

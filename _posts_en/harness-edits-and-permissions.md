@@ -311,7 +311,7 @@ I checked this by hand: I made `BonusCalculator.cs` read a file outside the proj
 
 The only thing between the agent and code like that is you and your "y". And by the twentieth prompt in a row, people hit "y" from the spinal cord. Anthropic calls this [approval fatigue](https://www.anthropic.com/engineering/claude-code-sandboxing){:target="_blank" rel="noopener"} and says that sandboxing cut permission prompts by 84% in their internal use. The idea is simple: don't ask about every action, limit what the process can reach at the operating system level.
 
-Our example has no sandbox. So don't run it on code you don't trust, and if you really want to, do it in a container or a virtual machine.
+Our example has no sandbox. So don't run it on code you don't trust, and if you really want to, do it in a container or a virtual machine. Adding one is covered in a [separate article](/en/posts/agent-sandbox/){:target="_blank" rel="noopener"}.
 
 ## Conclusion
 
