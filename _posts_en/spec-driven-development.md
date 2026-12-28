@@ -44,7 +44,7 @@ I tried the second one. I didn't ask for a separate plan file, the feature is to
 
 Before the first run I wrote a check with six cases: what the owner expects. The agent didn't see it. Then five runs each way with Claude Haiku 5.5, every time from a fresh copy.
 
-**Chat.** I ask: "Customers want to return drinks. Implement `Checkout.Refund`: it takes one item off a receipt and gives the money back. Cover it with tests". Then I look at the check and write what's wrong in the same conversation. All of it at once, with numbers. In real life these mistakes would arrive one at a time, from the cashier.
+**Chat.** I ask: "Customers want to return drinks. Implement `Checkout.Refund`: it takes one item off a receipt and gives the money back. Cover it with tests and run them". Then I look at the check and write what's wrong in the same conversation. All of it at once, with numbers. In real life these mistakes would arrive one at a time, from the cashier.
 
 **Specification.** First I ask the agent for its questions. The `spec.md` itself I had written beforehand, the same one for all five runs, and a new session implements it.
 
@@ -86,7 +86,7 @@ Separate rules get tangled quickly here: take the stamp off, and if the coffee w
 
 "As if it had never been bought". Most of the other rules follow from that, and the code does just that: it counts the receipt again.
 
-A new session, `Implement docs/spec.md`, and the check is green. Five times out of five, without a single correction.
+A new session, a request to implement `docs/spec.md` and put the rule number in each test name. The check is green. Five times out of five, without a single correction.
 
 ## The bill
 
@@ -102,9 +102,9 @@ Averages over five runs:
 | Total cost | 3.2 cents | 2.6 cents |
 | Of that, the rule change | 14 s, 0.4 cents | 19 s, 0.7 cents |
 
-In money the difference is laughable, and the change was even cheaper in the chat: the conversation already remembered everything. If I'd counted only tokens, there'd be no article.
+In money the difference is laughable, and the change was even cheaper in the chat. Probably because a new session had to read everything again. If I'd counted only tokens, there'd be no article.
 
-The difference is somewhere else. In the chat I first got a convincing report with green tests, and without an outside check I'd have gone for a coffee. The specification I had to write myself, and that time isn't in the table, because I didn't measure it. In return, the "as if it had never been bought" rule existed before the code and not after a complaint.
+What interests me more is when I found out about the mistakes. In the chat I first got a convincing report with green tests, and without an outside check I'd have gone for a coffee. The specification I had to write myself, and that time isn't in the table, because I didn't measure it. In return, the "as if it had never been bought" rule existed before the code and not after a complaint.
 
 And it stayed. The chat will be closed, and in half a year somebody will ask why we gave back 30 for a latte.
 
@@ -119,7 +119,7 @@ The card has five stamps, and the receipt has an espresso and two lattes. The es
 
 One run chose zero and asked me to confirm. The other four silently give back 75. All five passed the check, because this case wasn't there either: it was one hole in one head, and it got into both files the same way.
 
-The code from the chat gives back 75 here too, all five times. But two of the five chats mentioned it in the report and asked me to confirm. So they noticed the hole even more often than the runs with the specification.
+The code from the chat gives back 75 here too, all five times. But two of the five chats mentioned it in the report and asked me to confirm. Two against one, and not in the specification's favor.
 
 So a bad rule in a specification is still a bad rule. You can just see it, and spot a contradiction with your own eyes while it's still text. Adding "if the rules contradict each other, say so first" to the request wouldn't hurt either. I hadn't.
 
@@ -135,7 +135,7 @@ For comparison I gave it the task "a latte now costs 80". Three times directly, 
 
 The code is right in all six cases. So that's more than a hundred lines of prose to turn 75 into 80. The documents are tidy, they even have a section on behavioral impact.
 
-Böckeler saw the same in real tools: Kiro turned [a small bug into 4 user stories with 16 acceptance criteria](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html){:target="_blank" rel="noopener"}. She compared it to using a sledgehammer to crack a nut.
+Böckeler saw the same in a real tool: Kiro turned [a small bug into 4 user stories with 16 acceptance criteria](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html){:target="_blank" rel="noopener"}. She compared it to using a sledgehammer to crack a nut.
 
 I've drawn the line for myself like this. If I can say in one sentence how to check the result, I write it in the chat. If I start a sentence with "but what if", I sit down to write a specification.
 
