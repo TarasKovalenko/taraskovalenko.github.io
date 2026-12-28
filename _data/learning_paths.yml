@@ -52,6 +52,7 @@
     - agent-skills
     - agent-sandbox
     - ai-sdlc
+    - spec-driven-development
     - model-context-protocol
     - ai-agent-threat-model
     - secure-mcp-oauth-aspnet-core
