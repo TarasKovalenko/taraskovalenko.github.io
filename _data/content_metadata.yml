@@ -102,6 +102,10 @@ what-is-harness:
   level: Beginner
   scope: AI agents, harness, Microsoft.Extensions.AI
   status: Fast-moving
+spec-driven-development:
+  level: Intermediate
+  scope: AI agents, requirements, specifications
+  status: Fast-moving
 ai-sdlc:
   level: Intermediate
   scope: AI agents, requirements, review, delivery
