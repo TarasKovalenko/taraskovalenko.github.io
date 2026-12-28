@@ -51,6 +51,7 @@
     - agent-hooks
     - agent-skills
     - agent-sandbox
+    - ai-sdlc
     - model-context-protocol
     - ai-agent-threat-model
     - secure-mcp-oauth-aspnet-core

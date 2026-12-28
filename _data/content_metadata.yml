@@ -102,6 +102,10 @@ what-is-harness:
   level: Beginner
   scope: AI agents, harness, Microsoft.Extensions.AI
   status: Fast-moving
+ai-sdlc:
+  level: Intermediate
+  scope: AI agents, requirements, review, delivery
+  status: Fast-moving
 agent-sandbox:
   level: Intermediate
   scope: AI agents, sandbox, security, Claude Code
