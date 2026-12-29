@@ -53,6 +53,7 @@
     - agent-sandbox
     - ai-sdlc
     - spec-driven-development
+    - ai-factory
     - model-context-protocol
     - ai-agent-threat-model
     - secure-mcp-oauth-aspnet-core

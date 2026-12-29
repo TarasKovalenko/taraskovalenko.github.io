@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/FactoryQueue/FactoryQueue.csproj" />
+  <Project Path="tests/FactoryQueue.Tests/FactoryQueue.Tests.csproj" />
+</Solution>
