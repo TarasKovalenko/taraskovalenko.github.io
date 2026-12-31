@@ -102,6 +102,10 @@ what-is-harness:
   level: Beginner
   scope: AI agents, harness, Microsoft.Extensions.AI
   status: Fast-moving
+mini-ai-factory:
+  level: Advanced
+  scope: AI agents, automation, code review, Git
+  status: Fast-moving
 ai-factory:
   level: Intermediate
   scope: AI agents, delivery, automation
