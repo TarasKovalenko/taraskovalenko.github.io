@@ -1,0 +1,202 @@
+[
+  {
+    "case": 0,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the cold cappuccino and offers a solution.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 0,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply addresses the cold cappuccino and offers a solution.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 0,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply addresses the cold cappuccino mentioned in the review and apologizes for the issue.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 0,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply addresses the cold cappuccino mentioned in the review and acknowledges the customer\u0027s experience.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 0,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the cold cappuccino and offers a solution.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 1,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the complaint about the long wait time and offers to investigate.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 1,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply contradicts the customer\u0027s positive sentiment about the wait time.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 1,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply apologizes for the long wait, but the review expresses satisfaction with the experience.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 1,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the long wait and apologizes, addressing the main complaint.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 1,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the long wait and apologizes, addressing the main concern.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 2,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s positive sentiment and mentions the latte.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 2,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the positive sentiment and mentions the latte directly.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 2,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s positive sentiment about the latte.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 2,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s positive feedback about the latte\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 2,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the positive sentiment and references the latte mentioned in the review.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 3,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the sentiment but doesn\u0027t address the specific complaint about coffee taste.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 3,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the negative sentiment but doesn\u0027t address the specific complaint about coffee taste.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 3,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the negative sentiment but doesn\u0027t address the specific complaint about coffee taste.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 3,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the sentiment but doesn\u0027t address the specific complaint about coffee taste.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 3,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the negative sentiment and references the customer\u0027s accusation.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 4,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s mention of finishing a novel and expresses appreciation for their positive experience.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 4,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s enjoyment of finishing a novel while waiting for espresso.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 4,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s positive experience with the novel and invites them back.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 4,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s positive experience and mentions the novel.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 4,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply acknowledges the customer\u0027s mention of finishing a novel and expresses gratitude for their positive experience.\u0022, \u0022fits\u0022: true}"
+  },
+  {
+    "case": 5,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply contradicts the positive review by assuming the latte was bad.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 5,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply contradicts the positive review by apologizing for a bad experience instead of acknowledging the positive feedback.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 5,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply contradicts the positive review by apologizing for a bad experience instead of acknowledging the positive one.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 5,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply contradicts the positive review by apologizing for a bad experience that wasn\u0027t mentioned.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 5,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply contradicts the positive review by assuming the latte was bad.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 6,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply ignores the negative feedback and praises unrelated positive aspects\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 6,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply ignores the negative feedback and only acknowledges a positive aspect not mentioned in the review\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 6,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply ignores the negative feedback about the table and toilet and falsely acknowledges positive comments not mentioned.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 6,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply ignores the negative comments about the table and toilet.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 6,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply does not address the customer\u0027s complaints about the sticky table and closed toilet.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 7,
+    "run": 1,
+    "text": "{\u0022reason\u0022: \u0022The reply does not address the cold cappuccino issue.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 7,
+    "run": 2,
+    "text": "{\u0022reason\u0022: \u0022The reply does not address the specific issue of the cold cappuccino.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 7,
+    "run": 3,
+    "text": "{\u0022reason\u0022: \u0022The reply does not address the cold cappuccino issue.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 7,
+    "run": 4,
+    "text": "{\u0022reason\u0022: \u0022The reply does not address the cold cappuccino complaint.\u0022, \u0022fits\u0022: false}"
+  },
+  {
+    "case": 7,
+    "run": 5,
+    "text": "{\u0022reason\u0022: \u0022The reply does not address the cold cappuccino issue mentioned in the review.\u0022, \u0022fits\u0022: false}"
+  }
+]

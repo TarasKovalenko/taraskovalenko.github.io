@@ -1,0 +1,302 @@
+[
+  {
+    "case": 1,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thank you for your kind words!\u0022}"
+  },
+  {
+    "case": 2,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry about the cold cappuccino\u2014let us make you a fresh one right away!\u0022}"
+  },
+  {
+    "case": 3,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thank you for your kind words! We appreciate our regulars.\u0022}"
+  },
+  {
+    "case": 4,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry for the cold welcome. Let\u0027s make it right next time.\u0022}"
+  },
+  {
+    "case": 5,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Glad to hear you found great prices!\u0022}"
+  },
+  {
+    "case": 6,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry you found our espresso to be pricey. Our baristas are happy to help you find the best brew for your budget.\u0022}"
+  },
+  {
+    "case": 7,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you found a great spot to work!\u0022}"
+  },
+  {
+    "case": 8,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We apologize for the inconvenience and will ensure our facilities are maintained properly.\u0022}"
+  },
+  {
+    "case": 9,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry for the wait\u2014our baristas are working hard to improve efficiency!\u0022}"
+  },
+  {
+    "case": 10,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thanks for the feedback! We\u0027re glad you enjoy our unique twist on hot chocolate.\u0022}"
+  },
+  {
+    "case": 11,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry about the noise and will work to improve your experience.\u0022}"
+  },
+  {
+    "case": 12,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u2019re glad you found a great deal\u2014keep your kidney!\u0022}"
+  },
+  {
+    "case": 13,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry the barista wasn\u0027t fully attentive\u2014please let us know if you need anything!\u0022}"
+  },
+  {
+    "case": 14,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry about the mix-up\u2014enjoy your decaf next time!\u0022}"
+  },
+  {
+    "case": 15,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you love our coffee!\u0022}"
+  },
+  {
+    "case": 16,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoy our croissants! Share one with a friend.\u0022}"
+  },
+  {
+    "case": 17,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thank you for your feedback! We\u0027re glad you couldn\u0027t find any issues\u2014our team is always striving to improve!\u0022}"
+  },
+  {
+    "case": 18,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thanks for your feedback!\u0022}"
+  },
+  {
+    "case": 19,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you\u0027ve found a cozy spot to work!\u0022}"
+  },
+  {
+    "case": 20,
+    "run": 1,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoy your flat white!\u0022}"
+  },
+  {
+    "case": 1,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoyed your latte!\u0022}"
+  },
+  {
+    "case": 2,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We apologize for the cold cappuccino. We\u0027ll make sure it\u0027s warmer next time!\u0022}"
+  },
+  {
+    "case": 3,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thank you for the kind words! We appreciate our regulars.\u0022}"
+  },
+  {
+    "case": 4,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry for the cold reception. We hope to welcome you back soon.\u0022}"
+  },
+  {
+    "case": 5,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thank you for choosing us! We\u0027re glad you found our prices fair. Come back often!\u0022}"
+  },
+  {
+    "case": 6,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry you felt that way. Let us know if you\u0027d like to speak with our manager.\u0022}"
+  },
+  {
+    "case": 7,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thank you for your kind words! We\u0027re glad you found a great spot to work.\u0022}"
+  },
+  {
+    "case": 8,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry for the inconvenience and have increased cleaning frequency to ensure a better experience.\u0022}"
+  },
+  {
+    "case": 9,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We apologize for the long wait and are working to improve our service speed.\u0022}"
+  },
+  {
+    "case": 10,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027ll make sure your next hot chocolate is just right.\u0022}"
+  },
+  {
+    "case": 11,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027ll work on improving the acoustics for a more enjoyable experience.\u0022}"
+  },
+  {
+    "case": 12,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thanks for your feedback! We\u0027re glad you found great prices!\u0022}"
+  },
+  {
+    "case": 13,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We apologize for the inconvenience and will ensure our staff focuses on customers.\u0022}"
+  },
+  {
+    "case": 14,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry about the espresso mix-up\u2014our decaf is a favorite!\u0022}"
+  },
+  {
+    "case": 15,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you love our coffee!\u0022}"
+  },
+  {
+    "case": 16,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoyed our croissants!\u0022}"
+  },
+  {
+    "case": 17,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We appreciate your feedback and hope you\u0027ll enjoy your next visit!\u0022}"
+  },
+  {
+    "case": 18,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re glad you noticed the great value! Let us know if you need anything else.\u0022}"
+  },
+  {
+    "case": 19,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Hope your new view from the window seat is inspiring!\u0022}"
+  },
+  {
+    "case": 20,
+    "run": 2,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoy it despite the early mornings!\u0022}"
+  },
+  {
+    "case": 1,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoyed your latte!\u0022}"
+  },
+  {
+    "case": 2,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry about the cold cappuccino \u2013 let\u0027s make it right with a fresh one!\u0022}"
+  },
+  {
+    "case": 3,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad to see you again!\u0022}"
+  },
+  {
+    "case": 4,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry you felt ignored. Your feedback helps us improve our service.\u0022}"
+  },
+  {
+    "case": 5,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Great to hear you\u0027re happy with our prices!\u0022}"
+  },
+  {
+    "case": 6,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry you felt the price was too high. Let our baristas know how we can better serve you.\u0022}"
+  },
+  {
+    "case": 7,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you found a great spot to work!\u0022}"
+  },
+  {
+    "case": 8,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We apologize for the inconvenience and will ensure our facilities are maintained properly.\u0022}"
+  },
+  {
+    "case": 9,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry for the wait\u2014our baristas are working to streamline orders for faster service.\u0022}"
+  },
+  {
+    "case": 10,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022Thanks for the feedback! We\u0027re glad you enjoyed your pre-cooled hot chocolate.\u0022}"
+  },
+  {
+    "case": 11,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry for the noise and will adjust our seating arrangement to ensure a better experience.\u0022}"
+  },
+  {
+    "case": 12,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u2019re grateful for your feedback and hope you\u2019ll come back soon!\u0022}"
+  },
+  {
+    "case": 13,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry the barista wasn\u0027t fully attentive\u2014our team is working on improving customer interactions.\u0022}"
+  },
+  {
+    "case": 14,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022Thanks for the feedback! Our decaf is a favorite\u2014hope you enjoy your next visit!\u0022}"
+  },
+  {
+    "case": 15,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you love our coffee! \u2615\u0022}"
+  },
+  {
+    "case": 16,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoyed our croissants! Hope to see you again soon.\u0022}"
+  },
+  {
+    "case": 17,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022service\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you couldn\u0027t find a reason to complain\u2014our baristas are always happy to help!\u0022}"
+  },
+  {
+    "case": 18,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022price\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you found a great deal!\u0022}"
+  },
+  {
+    "case": 19,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022place\u0022, \u0022happy\u0022: false, \u0022reply\u0022: \u0022We\u0027re sorry to hear that, but we hope you enjoy your new view!\u0022}"
+  },
+  {
+    "case": 20,
+    "run": 3,
+    "text": "{\u0022topic\u0022: \u0022product\u0022, \u0022happy\u0022: true, \u0022reply\u0022: \u0022We\u0027re glad you enjoy it despite the journey!\u0022}"
+  }
+]
