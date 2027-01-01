@@ -260,4 +260,17 @@ abort "Mobile table of contents is missing" unless sample_post.at_css("details[d
   end
 end
 
+{ "graph" => ["/posts/", post_sources.size], "en/graph" => ["/en/posts/", english_post_sources.size] }.each do |folder, (prefix, count)|
+  page = Nokogiri::HTML(File.read(File.join(root, folder, "index.html")))
+  graph = JSON.parse(page.at_css("[data-graph-source]").text)
+  articles = graph["nodes"].select { |node| node["kind"] == "article" }
+  ids = graph["nodes"].map { |node| node["id"] }
+  connected = graph["edges"].flat_map { |edge| edge.values_at("source", "target") }.uniq
+  abort "Graph is missing articles on /#{folder}/" unless articles.size == count && articles.all? { |node| node["url"].start_with?(prefix) }
+  abort "Graph has an edge to an unknown node on /#{folder}/" unless (connected - ids).empty?
+  abort "Graph has no links between articles on /#{folder}/" unless graph["edges"].any? { |edge| edge["kind"] == "link" }
+  loose = ids - connected
+  warn "Not connected in /#{folder}/, add a link or a topic: #{loose.join(", ")}" if loose.any?
+end
+
 puts "Verified #{post_sources.size} Ukrainian and #{english_post_sources.size} English articles, reciprocal language URLs, Markdown endpoints, bilingual cards, tracks, search, feeds, AI corpora, PWA files, comments, structured data, and no legacy theme output."

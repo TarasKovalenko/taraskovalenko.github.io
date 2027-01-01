@@ -10,6 +10,7 @@ permalink: /en/llms.txt
 
 - [Home]({{ '/en/' | absolute_url }})
 - [Topic tracks]({{ '/en/paths/' | absolute_url }})
+- [Article graph]({{ '/en/graph/' | absolute_url }})
 - [About]({{ '/en/about/' | absolute_url }})
 - [English RSS]({{ '/en/feed.xml' | absolute_url }})
 - [Full English Markdown corpus]({{ '/en/llms-full.txt' | absolute_url }})

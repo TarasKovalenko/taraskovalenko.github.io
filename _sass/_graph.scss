@@ -1,0 +1,217 @@
+/* Article graph (markup in _layouts/graph.html, drawn by assets/js/graph.js) */
+.graph-page {
+  padding-bottom: var(--space-section);
+}
+
+.graph-info {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 0 0 16px var(--margin);
+  min-height: 1.6em;
+}
+
+@media (max-width: 760px) {
+  .graph-info {
+    min-height: 3.4em;
+  }
+}
+
+.graph-info a,
+.graph-info strong {
+  color: var(--text);
+  font: 500 17px/1.4 var(--serif);
+  margin-right: 8px;
+}
+
+.graph-info a {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+}
+
+.graph {
+  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+
+.graph svg {
+  display: block;
+  height: clamp(460px, 74vh, 760px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  width: 100%;
+}
+
+.graph.is-zoomed svg {
+  cursor: grab;
+  touch-action: none;
+}
+
+.graph.is-dragging svg,
+.graph.is-dragging .graph-node {
+  cursor: grabbing;
+}
+
+.graph-edge {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.graph-edge.is-link {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.graph-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.graph-hit {
+  fill: transparent;
+}
+
+.graph-dot {
+  fill: var(--text-muted);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.graph-node.is-topic .graph-dot {
+  fill: var(--accent);
+}
+
+.graph-node:focus-visible .graph-dot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.graph-node.is-topic:focus-visible .graph-dot {
+  stroke: var(--text);
+}
+
+.graph-label {
+  fill: var(--text-muted);
+  font: 400 12.5px var(--sans);
+  paint-order: stroke;
+  pointer-events: none;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  text-anchor: middle;
+}
+
+.graph-label.is-topic {
+  fill: var(--text);
+  font: 600 15px var(--serif);
+}
+
+/* Not display: none, which would make the text measure as zero wide. */
+.graph-label.is-hidden {
+  visibility: hidden;
+}
+
+.graph-label.is-lit {
+  fill: var(--text);
+}
+
+.graph-node,
+.graph-edge {
+  transition: opacity 0.15s;
+}
+
+.graph.has-active .graph-node:not(.is-lit) {
+  opacity: 0.25;
+}
+
+.graph.has-active .graph-edge:not(.is-lit) {
+  opacity: 0.3;
+}
+
+.graph-edge.is-lit {
+  stroke: var(--accent);
+}
+
+.graph-zoom {
+  display: flex;
+  margin-top: 12px;
+  position: absolute;
+  right: 0;
+  top: 100%;
+}
+
+.graph-zoom button {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  font-size: 20px;
+  height: 44px;
+  line-height: 1;
+  width: 44px;
+}
+
+.graph-zoom button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.graph-zoom button:last-child {
+  border-left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.graph-zoom button:hover {
+  color: var(--accent);
+}
+
+.graph-legend {
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 6px 24px;
+  list-style: none;
+  margin: 16px 0 0 var(--margin);
+  min-height: 44px;
+  padding: 0 112px 0 0;
+}
+
+.graph-legend li {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.graph-legend li::before {
+  background: var(--text-muted);
+  content: "";
+}
+
+.graph-legend .is-topic::before,
+.graph-legend .is-article::before {
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+}
+
+.graph-legend .is-topic::before {
+  background: var(--accent);
+  height: 14px;
+  width: 14px;
+}
+
+.graph-legend .is-link::before,
+.graph-legend .is-shared::before {
+  height: 2px;
+  width: 24px;
+}
+
+.graph-legend .is-shared::before {
+  background: var(--border-strong);
+  height: 1px;
+}
+
+.no-js .graph,
+.no-js .graph-info,
+.no-js .graph-legend {
+  display: none;
+}

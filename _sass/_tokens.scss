@@ -20,8 +20,9 @@
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   /* The page is a hanging margin column plus a text column, left-aligned in a centred shell. */
   --margin: 168px;
-  --measure: 700px;
-  --shell: min(calc(var(--margin) + var(--measure) + 48px), calc(100% - 32px));
+  --measure: 760px;
+  /* Wider than the text: code, tables and diagrams in articles use the extra room. */
+  --shell: min(1120px, calc(100% - 32px));
   --radius: 8px;
   --space-section: clamp(56px, 8vw, 96px);
 }
