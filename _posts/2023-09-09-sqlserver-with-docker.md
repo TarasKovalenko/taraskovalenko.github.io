@@ -5,7 +5,7 @@ date: 2023-09-09 12:00:00 +0200
 categories: [.net, data]
 tags: [.net, SQLServer, Docker]
 image:
-  path: /assets/img/posts/2023-09-09/docker.jpeg
+  path: /assets/img/posts/2023-09-09/docker.webp
 ---
 
 В останні десятиліття сфера інформаційних технологій пережила революцію у розгортанні та керуванні програмними додатками. Стартапи та корпорації, розробники та адміністратори, усі знайомі з проблемами, пов'язаними зі схоронністю, масштабованістю та надійністю роботи програмних додатків. Саме тут на сцену виходить Docker який став справжньою революцією у сфері контейнеризації.
@@ -37,19 +37,19 @@ image:
 Docker контейнер працює як окрема машина на вашому головному комп'ютері, значить, щоб підключитися до бази даних SQL на вашому хості, вам потрібно ввімкнути віддалене підключення до сервера SQL.
 Для цього потрібно відкрити `SQL Server Configuration Manager`, який розташований за наступною адресою `C:\Windows\SysWOW64\SQLServerManager15.msc`, відкрити `SQL Server Network Configuration` -> `Protocols for SQLEXPRESS` та ввімкнути `TCP/IP` протокол. Також потрібно переконатися, що `TCP Port` не порожній.
 
-![sql-tcp-ip](/assets/img/posts/2023-09-09/sql-tcp-ip.png){: width="640" height="480"}
+![SQL Server Configuration Manager: для SQLEXPRESS увімкнено TCP/IP, у секції IPAll указано порт 48475](/assets/img/posts/2023-09-09/sql-tcp-ip.webp){: width="640"}
 
 Після налаштування `TCP/IP` протоколу потрібно перезавантажити `SQL Server` сервіс.
 Для цього потрібно перейти на розділ `SQL Server Services`, вибрати `SQL Server (SQLEXPRESS)` та перезапустити його.
 
 Також потрібно переконатися що `SQL Server Browser` служба запущена, якщо це не так то запустіть її. `SQL Server Browser` використовується в Microsoft SQL Server для надання інформації про розташування різних екземплярів `SQL Server`` у вашій мережі та  спрощує процес з'єднання клієнтських програм з SQL Server, особливо в ситуаціях, коли ви маєте багато інстанцій SQL Server на одному сервері або в одній мережі.
 
-![sql-server-browser](/assets/img/posts/2023-09-09/sql-server-browser.png){: width="640" height="480"}
+![Список служб у SQL Server Configuration Manager, служба SQL Server Browser має стан Running](/assets/img/posts/2023-09-09/sql-server-browser.webp){: width="640"}
 
 В загальному це все що потрібно зробити для налаштування `TCP/IP` протокол, але щоб не виникало проблем, переконайтеся що віддалені підключення до вашого `SQL Server` ввімкнені.
 Відкрийте `Microsoft SQL Server Management Studio`, підключіться до сервера і після цього відкрийте його властивості.
 
-![sql-server-remote-connections](/assets/img/posts/2023-09-09/sql-server-remote-connections.png){: width="640" height="480"}
+![Властивості SQL Server, сторінка Connections: позначено Allow remote connections to this server](/assets/img/posts/2023-09-09/sql-server-remote-connections.webp){: width="640"}
 
 ## Зміна рядка підключення до БД
 ---

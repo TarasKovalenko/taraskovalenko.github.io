@@ -6,7 +6,8 @@ categories: [.net, C#, performance]
 tags: [.net, C#, garbage collection]
 mermaid: true
 image:
-  path: /assets/img/posts/2025-03-01/gc.png
+  path: /assets/img/posts/2025-03-01/gc.webp
+  alt: "Схема керованої купи .NET: покоління 0, 1 і 2, окремо Large Object Heap для об'єктів понад 85 КБ, внизу фрагментація та ущільнення пам'яті"
 ---
 
 Збирання сміття (`Garbage Collection, GC`) - це автоматичний механізм керування пам'яттю, який звільняє розробників від необхідності вручну виділяти та звільняти пам'ять. Саме цим .NET відрізняється від мов, де пам'яттю керують вручну.

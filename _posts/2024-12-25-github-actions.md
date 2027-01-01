@@ -5,7 +5,7 @@ date: 2024-12-25 12:00:00 +0200
 categories: [engineering practices]
 tags: [github, tips, Git, github actions, CI/CD]
 image:
-  path: /assets/img/posts/2024-12-25/github_actions.png
+  path: /assets/img/posts/2024-12-25/github_actions.webp
 ---
 
 GitHub - найбільша у світі платформа для спільної розробки програмного забезпечення з інструментами для контролю версій, управління проєктами та командної роботи. В її основі Git, система контролю версій, яка дозволяє командам спільно працювати над кодом і відстежувати зміни.

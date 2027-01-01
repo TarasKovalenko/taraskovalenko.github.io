@@ -172,7 +172,7 @@ Clearly a lot of work went into `FrozenDictionary` to make reads fast.
 
 ## Benchmark results
 
-![Benchmark](/assets/img/posts/2025-02-16/benchmark.png)
+![Benchmark table: a FrozenDictionary lookup takes 2.375 us against 4.242 us for Dictionary, while creation takes 78,530 us against 57,156 us](/assets/img/posts/2025-02-16/benchmark.webp)
 
 The benchmark code:
 

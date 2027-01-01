@@ -5,7 +5,8 @@ date: 2025-03-10 09:00:00 +0200
 categories: [.net, C#, security, data]
 tags: [.net, C#, Security, MongoDb]
 image:
-  path: /assets/img/posts/2025-03-10/mongocryptd.png
+  path: /assets/img/posts/2025-03-10/mongocryptd.webp
+  alt: "Мем: CSFLE радісно тягнеться до MongoDB, але mongocryptd.exe тримає його ззаду"
 ---
 
 _Стаття про те, як модерна база даних вимагає викопного артефакту для захисту ваших даних_

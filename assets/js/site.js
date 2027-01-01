@@ -20,6 +20,10 @@
     noResults: "Nothing found. Try another technology or topic.",
     copy: "Copy",
     copied: "Copied",
+    showCode: (lines) => `Show all ${lines} lines`,
+    hideCode: "Collapse code",
+    code: "Code",
+    sectionLink: "Link to this section",
     error: "Error",
     linkCopied: "Link copied",
     copyLinkFailed: "Unable to copy link",
@@ -43,6 +47,10 @@
     noResults: "Нічого не знайдено. Спробуйте іншу технологію або тему.",
     copy: "Копіювати",
     copied: "Скопійовано",
+    showCode: (lines) => `Показати всі рядки (${lines})`,
+    hideCode: "Згорнути код",
+    code: "Код",
+    sectionLink: "Посилання на цей розділ",
     error: "Помилка",
     linkCopied: "Посилання скопійовано",
     copyLinkFailed: "Не вдалося скопіювати посилання",
@@ -339,27 +347,39 @@
   const filterButtons = [...document.querySelectorAll("[data-filter]")];
   const articles = [...document.querySelectorAll("[data-article]")];
   const noResults = document.querySelector("[data-no-results]");
+  const applyFilter = (filter) => {
+    filterButtons.forEach((item) => {
+      const active = item.dataset.filter === filter;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    let visible = 0;
+    articles.forEach((article) => {
+      const show = filter === "all" || article.dataset.track === filter;
+      article.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (noResults) noResults.hidden = visible !== 0;
+  };
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      filterButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
       const filter = button.dataset.filter;
-      let visible = 0;
-      articles.forEach((article) => {
-        const show = filter === "all" || article.dataset.track === filter;
-        article.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (noResults) noResults.hidden = visible !== 0;
+      applyFilter(filter);
+      // Keep the choice in the URL, so it survives a refresh and can be shared.
+      const url = new URL(location.href);
+      if (filter === "all") url.searchParams.delete("track");
+      else url.searchParams.set("track", filter);
+      history.replaceState(history.state, "", url);
     });
   });
+  const requestedTrack = new URLSearchParams(location.search).get("track");
+  if (filterButtons.some((button) => button.dataset.filter === requestedTrack)) applyFilter(requestedTrack);
 
   const articleContent = document.querySelector("[data-article-content]");
   const tocs = [...document.querySelectorAll("[data-toc]")];
   const headings = articleContent ? [...articleContent.querySelectorAll("h2, h3")] : [];
+  const inlineToc = document.querySelector("[data-toc-inline]");
+  if (inlineToc && !headings.length) inlineToc.hidden = true;
   if (headings.length && tocs.length) {
     headings.forEach((heading, index) => {
       if (!heading.id) heading.id = `section-${index + 1}`;
@@ -372,14 +392,10 @@
       });
     });
 
-    const inlineToc = document.querySelector("[data-toc-inline]");
-    if (inlineToc) {
-      inlineToc.hidden = false;
-      // Collapse before the browser jumps, so the target is measured in the final layout.
-      inlineToc.addEventListener("click", (event) => {
-        if (event.target.closest("a")) inlineToc.open = false;
-      });
-    }
+    // Collapse before the browser jumps, so the target is measured in the final layout.
+    inlineToc?.addEventListener("click", (event) => {
+      if (event.target.closest("a")) inlineToc.open = false;
+    });
 
     // The current section is the last heading above the reading line.
     const readingLine = 120;
@@ -412,6 +428,16 @@
     window.addEventListener("resize", scheduleToc);
     updateToc();
   }
+
+  // Added after the contents list is built, so the "#" stays out of it.
+  headings.forEach((heading) => {
+    const link = document.createElement("a");
+    link.className = "heading-link";
+    link.href = `#${heading.id}`;
+    link.textContent = "#";
+    link.setAttribute("aria-label", ui.sectionLink);
+    heading.append(" ", link);
+  });
 
   const languageNames = {
     assembly: "Assembly",
@@ -446,7 +472,7 @@
     if (originalBlock.querySelector("code.language-mermaid")) return;
 
     let block = originalBlock;
-    const pre = block.matches("pre") ? block : block.querySelector(".rouge-code pre, pre");
+    const pre = block.matches("pre") ? block : block.querySelector(".rouge-code pre") || block.querySelector("pre");
     if (!pre || block.querySelector(".code-toolbar")) return;
 
     if (block.matches("pre")) {
@@ -488,6 +514,41 @@
     });
     toolbar.append(label, button);
     block.prepend(toolbar);
+
+    // The outer <pre> scrolls sideways; make it reachable from the keyboard when it does.
+    const scroller = block.querySelector(":scope > pre, :scope > .highlight > pre");
+    if (!scroller) return;
+    new ResizeObserver(() => {
+      if (scroller.scrollWidth > scroller.clientWidth + 1) {
+        scroller.tabIndex = 0;
+        scroller.setAttribute("role", "group");
+        scroller.setAttribute("aria-label", `${ui.code}: ${label.textContent}`);
+      } else {
+        ["tabindex", "role", "aria-label"].forEach((name) => scroller.removeAttribute(name));
+      }
+    }).observe(scroller);
+
+    const lineCount = pre.textContent.trimEnd().split("\n").length;
+    if (lineCount <= 40) return;
+    if (!scroller.id) scroller.id = `code-${document.querySelectorAll(".code-expand").length + 1}`;
+    const expand = document.createElement("button");
+    expand.className = "code-expand";
+    expand.type = "button";
+    expand.setAttribute("aria-controls", scroller.id);
+    const setCollapsed = (collapsed) => {
+      block.classList.toggle("is-collapsed", collapsed);
+      expand.setAttribute("aria-expanded", String(!collapsed));
+      expand.textContent = collapsed ? ui.showCode(lineCount) : ui.hideCode;
+      if (collapsed) scroller.scrollTop = 0;
+    };
+    setCollapsed(true);
+    expand.addEventListener("click", () => {
+      const collapse = !block.classList.contains("is-collapsed");
+      setCollapsed(collapse);
+      // Collapsing from the end would otherwise leave the reader far below this code.
+      if (collapse && block.getBoundingClientRect().top < 0) block.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+    block.append(expand);
   });
 
   const progress = document.querySelector("[data-reading-progress]");

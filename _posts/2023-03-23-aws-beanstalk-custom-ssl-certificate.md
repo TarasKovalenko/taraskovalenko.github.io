@@ -5,7 +5,7 @@ date: 2023-03-23 12:00:00 +0200
 categories: [.net, cloud, security]
 tags: [.net, ssl, tls, AWS, Beanstalk, Security]
 image:
-  path: /assets/img/posts/2023-03-23/aws-beanstalk.png
+  path: /assets/img/posts/2023-03-23/aws-beanstalk.webp
 ---
 
 В [попередній](https://taraskovalenko.github.io/posts/configure-ssl-certificate-in-code/){:target="_blank"} статті ми розібралися як легко створити та додати власний SSL сертифікат до Azure App Service і використовувати його у нашому .net додатку. Сьогодні ми розберемось як виконати ідентичну задачу але будемо використовувати не Azure App Service а AWS Beanstalk.
@@ -44,7 +44,7 @@ AWS Secrets Manager - це теж саме що і Azure Key Vault (про як�
 
 Вам буде запропоновано обрати тип даних які ви хочете зберегти, у нашому випадку це буде "Other type of secret". Перейдіть на вкладку "Plaintext" і вставте інформацію публічного ключа, це повинно виглядати наступним чином:
 
-![aws-secret-0](/assets/img/posts/2023-03-23/aws-secret.png){: width="640" height="480"}
+![Сторінка Choose secret type в AWS: вибрано Other type of secret, на вкладці Plaintext вставлено сертифікат](/assets/img/posts/2023-03-23/aws-secret.webp){: width="640"}
 
 Натисніть далі, введіть імя та збережіть новий запис.
 Теж саме потрібно зробити для приватного сертифікату і пароля.

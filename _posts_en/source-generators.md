@@ -12,7 +12,7 @@ tags:
 - roslyn
 - C#
 image:
-  path: "/assets/img/posts/2025-01-02/source_generators.jpg"
+  path: "/assets/img/posts/2025-01-02/source_generators.webp"
 lang: en
 locale: en_US
 translation_key: source-generators
@@ -362,7 +362,7 @@ var viewModel = dto.MapToUserViewModel();
 
 If everything is set up correctly, after you build the solution you'll see the generated mapper code, plus the attribute the generator uses to find models.
 
-![sg-output](/assets/img/posts/2025-01-02/source_generators_output.png){: width="640" height="480"}
+![The project tree in an IDE with the generated files MapFromAttribute.g.cs and UserDtoToUserViewModelMapper.g.cs, next to their code](/assets/img/posts/2025-01-02/source_generators_output.webp){: width="640"}
 
 ### Advantages of using Source Generators
 

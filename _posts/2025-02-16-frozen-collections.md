@@ -159,7 +159,7 @@ bool IDictionary<TKey, TValue>.Remove(TKey key) =>
 
 ## Результати бенчмарків
 
-![Benchmark](/assets/img/posts/2025-02-16/benchmark.png)
+![Таблиця бенчмарку: пошук у FrozenDictionary триває 2,375 мкс проти 4,242 мкс у Dictionary, а створення 78 530 мкс проти 57 156 мкс](/assets/img/posts/2025-02-16/benchmark.webp)
 
 Код бенчмарків:
 

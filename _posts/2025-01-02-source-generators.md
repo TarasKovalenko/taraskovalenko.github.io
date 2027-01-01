@@ -5,7 +5,7 @@ date: 2025-01-02 12:00:00 +0200
 categories: [.net, performance, C#]
 tags: [.net, source generator, roslyn, C#]
 image:
-  path: /assets/img/posts/2025-01-02/source_generators.jpg
+  path: /assets/img/posts/2025-01-02/source_generators.webp
 ---
 
 `Source Generators` з'явилися в `.NET 5`. Це метапрограмування в C#, яке працює під час компіляції: генератор бачить код проєкту і додає до нього новий.
@@ -351,7 +351,7 @@ var viewModel = dto.MapToUserViewModel();
 
 Якщо все зроблено правильно, після збірки рішення ви побачите згенерований код маппера, а також атрибут, за яким генератор шукає моделі.
 
-![sg-output](/assets/img/posts/2025-01-02/source_generators_output.png){: width="640" height="480"}
+![Дерево проєкту в IDE зі згенерованими файлами MapFromAttribute.g.cs і UserDtoToUserViewModelMapper.g.cs, поруч їхній код](/assets/img/posts/2025-01-02/source_generators_output.webp){: width="640"}
 
 ### Переваги Використання Source Generators
 

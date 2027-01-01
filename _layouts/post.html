@@ -34,11 +34,11 @@ layout: default
 
   {% if page.image.path %}
     <figure class="article-hero shell-narrow">
-      <img src="{{ page.image.path | relative_url }}" alt="{{ page.title | escape }}" loading="lazy" decoding="async">
+      <img src="{{ page.image.path | relative_url }}" alt="{{ page.image.alt | escape }}" {{ page.image.path | image_size_attributes }} fetchpriority="high">
     </figure>
   {% endif %}
 
-  <details class="toc-inline shell-narrow" data-toc-inline hidden>
+  <details class="toc-inline shell-narrow" data-toc-inline>
     <summary>{% if is_en %}In this article{% else %}У цій статті{% endif %}</summary>
     <nav class="toc" aria-label="{% if is_en %}Table of contents{% else %}Зміст статті{% endif %}" data-toc></nav>
   </details>
@@ -51,8 +51,7 @@ layout: default
       </div>
     </aside>
     <div class="article-content" data-article-content>
-      {% assign lazy_content = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
-      {{ lazy_content }}
+      {{ content | sized_images }}
     </div>
   </div>
 

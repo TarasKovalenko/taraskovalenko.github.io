@@ -26,6 +26,61 @@ module ContentIntelligence
     Array(values).map { |value| value.to_s.downcase.strip }.reject(&:empty?)
   end
 
+  # Pixel size of a PNG, JPEG, WebP or SVG file, or nil when it can't be read.
+  def image_size(path)
+    return unless File.file?(path)
+
+    data = File.binread(path)
+    if data.start_with?("\x89PNG".b)
+      data[16, 8].unpack("N2")
+    elsif data[8, 4] == "WEBP"
+      case data[12, 4]
+      when "VP8X" then [24, 27].map { |at| (data[at, 3] + "\0".b).unpack1("V") + 1 }
+      when "VP8L" then data[21, 4].unpack1("V").then { |bits| [(bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1] }
+      when "VP8 " then data[26, 4].unpack("v2").map { |side| side & 0x3FFF }
+      end
+    elsif data.start_with?("\xFF\xD8".b)
+      jpeg_size(data)
+    elsif path.end_with?(".svg")
+      data[/viewBox="([^"]+)"/, 1]&.split&.last(2)&.map { |side| side.to_f.round }
+    end
+  end
+
+  def jpeg_size(data)
+    at = 2
+    while at < data.bytesize - 9
+      marker = data.getbyte(at + 1)
+      return data[at + 5, 4].unpack("n2").reverse if (0xC0..0xCF).cover?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
+
+      at += 2 + data[at + 2, 2].unpack1("n")
+    end
+  end
+
+  module ImageFilter
+    # Loads images lazily and sets their real proportions, so text doesn't jump while
+    # they load. A width written in the post stays as the display width.
+    def sized_images(html)
+      source = @context.registers[:site].source
+      html.to_s.gsub(/<img\b[^>]*>/) do |tag|
+        attributes = ' loading="lazy" decoding="async"'
+        src = tag[/\ssrc="(\/[^"]+)"/, 1]
+        size = src && ContentIntelligence.image_size(File.join(source, src))
+        if size
+          width = tag[/\swidth="(\d+)"/, 1]&.to_i || size[0]
+          tag = tag.gsub(/\s(?:width|height)="[^"]*"/, "")
+          attributes += %( width="#{width}" height="#{(width * size[1] / size[0].to_f).round}")
+        end
+        tag.sub("<img", "<img#{attributes}")
+      end
+    end
+
+    def image_size_attributes(src)
+      size = ContentIntelligence.image_size(File.join(@context.registers[:site].source, src.to_s))
+      size ? %(width="#{size[0]}" height="#{size[1]}") : ""
+    end
+  end
+  Liquid::Template.register_filter(ImageFilter)
+
   WORDS_PER_MINUTE = 200
 
   # Counts prose only. Takes the Markdown source, because rendered HTML adds
@@ -74,6 +129,8 @@ module ContentIntelligence
         post.data["source_slug"] = slug
         post.data["reading_minutes"] = ContentIntelligence.reading_minutes(post.content)
         post.data["lang"] = language
+        card = "/assets/img/social/posts/#{slug}-#{language}.jpg"
+        post.data["social_image"] = card if File.file?(File.join(site.source, card))
         post.data["markdown_url"] = "#{url_prefix}/#{slug}/index.md"
       end
     end

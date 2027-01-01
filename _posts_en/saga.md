@@ -17,7 +17,7 @@ tags:
 - softwarearchitecture
 mermaid: true
 image:
-  path: "/assets/img/posts/2025-02-15/saga.jpg"
+  path: "/assets/img/posts/2025-02-15/saga.webp"
 lang: en
 locale: en_US
 translation_key: saga

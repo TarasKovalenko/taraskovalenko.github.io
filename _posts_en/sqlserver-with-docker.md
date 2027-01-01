@@ -10,7 +10,7 @@ tags:
 - SQLServer
 - Docker
 image:
-  path: "/assets/img/posts/2023-09-09/docker.jpeg"
+  path: "/assets/img/posts/2023-09-09/docker.webp"
 lang: en
 locale: en_US
 translation_key: sqlserver-with-docker
@@ -46,19 +46,19 @@ If we run the application, everything will work fine, but if we deploy the appli
 A Docker container runs as a separate machine on your host machine, so to connect to a SQL database on your host, you need to enable remote SQL server connections.
 To do this, you need to open `SQL Server Configuration Manager`, which is located at the following address `C:\Windows\SysWOW64\SQLServerManager15.msc`, open `SQL Server Network Configuration` -> `Protocols for SQLEXPRESS` and enable the `TCP/IP` protocol. You also need to make sure that `TCP Port` is not empty.
 
-![sql-tcp-ip](/assets/img/posts/2023-09-09/sql-tcp-ip.png){: width="640" height="480"}
+![SQL Server Configuration Manager: TCP/IP is enabled for SQLEXPRESS and the IPAll section has port 48475](/assets/img/posts/2023-09-09/sql-tcp-ip.webp){: width="640"}
 
 After configuring the `TCP/IP` protocol, you need to restart the `SQL Server` service.
 To do this, you need to go to the `SQL Server Services` section, select `SQL Server (SQLEXPRESS)` and restart it.
 
 You also need to make sure that the `SQL Server Browser` service is running, if it is not, start it. `SQL Server Browser` is used by Microsoft SQL Server to provide information about the location of various instances of `SQL Server`` on your network and simplifies the process of connecting client applications to SQL Server, especially in situations where you have many instances of SQL Server on the same server or network.
 
-![sql-server-browser](/assets/img/posts/2023-09-09/sql-server-browser.png){: width="640" height="480"}
+![The service list in SQL Server Configuration Manager, with the SQL Server Browser service in the Running state](/assets/img/posts/2023-09-09/sql-server-browser.webp){: width="640"}
 
 In general, this is all you need to do to configure the `TCP/IP` protocol, but to avoid problems, make sure that remote connections to your `SQL Server` are enabled.
 Open `Microsoft SQL Server Management Studio`, connect to the server and then open its properties.
 
-![sql-server-remote-connections](/assets/img/posts/2023-09-09/sql-server-remote-connections.png){: width="640" height="480"}
+![SQL Server properties, Connections page: Allow remote connections to this server is checked](/assets/img/posts/2023-09-09/sql-server-remote-connections.webp){: width="640"}
 
 ## Changing the connection string to the database
 ---

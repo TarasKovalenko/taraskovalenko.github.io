@@ -14,7 +14,7 @@ tags:
 - Azure Key Vault
 - Security
 image:
-  path: "/assets/img/posts/2023-03-22/azure-kv.png"
+  path: "/assets/img/posts/2023-03-22/azure-kv.webp"
 lang: en
 locale: en_US
 translation_key: azure-key-vault
@@ -33,13 +33,13 @@ Azure Key Vault is a cloud service in which you can safely store passwords, keys
 
 In order to store data in Azure Key Vault, it must be created, for this, go to the [Azure](https://portal.azure.com/){:target="_blank"} portal, click "create a new resource" and select "Key Vault", fill in the required fields and click create.
 
-![kv-create](/assets/img/posts/2023-03-22/kv-create.png){: width="1086" height="542"}
+![The Create a key vault form in the Azure portal: name taras-kv, region East US, Standard tier, with an arrow pointing to the Review + create button](/assets/img/posts/2023-03-22/kv-create.webp){: width="1086"}
 
 In a few seconds, your resource will be created and you can start using it.
 To save secret data as key -> value, go to `Secrets` and click `Generate/Import`.
 
-![kv-secret-1](/assets/img/posts/2023-03-22/kv-secret-1.png){: width="640" height="480"}
-![kv-secret-2](/assets/img/posts/2023-03-22/kv-secret-2.png){: width="640" height="480"}
+![The Secrets section of a Key Vault, with arrows pointing to the Secrets menu item and the Generate/Import button](/assets/img/posts/2023-03-22/kv-secret-1.webp){: width="640"}
+![The Create a secret form: name my-secret-key, a hidden value, and an arrow pointing to the Create button](/assets/img/posts/2023-03-22/kv-secret-2.webp){: width="640"}
 
 You also have the option to set when the data will be active for use and also the expiration date, but in our case we don't need that.
 
@@ -50,19 +50,19 @@ And yes, we have created a new Key Vault resource and added a new secret entry.
 In order to start using data from Key Vault in a .NET application that will be deployed and available to users, we need to create a new application in `Azure Active Directory` that will have access to the service where our secret data is located.
 To do this, go to the `Azure Active Directory -> App registrations` section and click create a new registration.
 In the window that appears, it is enough to specify the name and press the "register" button.
-![ad-app-1](/assets/img/posts/2023-03-22/ad-app-0.png){: width="640" height="480"}
+![The Register an application form: name TarasApp, single-tenant access, with arrows pointing to the Name field and the Register button](/assets/img/posts/2023-03-22/ad-app-0.webp){: width="640"}
 
 After successfully creating a new Active Directory application, we need to add an SSL certificate, and with the help of the certificate we will check whether we can access the secret data that will be in our Azure Key Vault.> You can read how to create a certificate in my previous article [Using TLS/SSL certificates in a .NET application for Azure App Service](/en/posts/configure-ssl-certificate-in-code/)
 {: .prompt-info }
 
-![ad-app-1](/assets/img/posts/2023-03-22/ad-app-1.png){: width="640" height="480"}
+![The app's Certificates & secrets section with the Upload certificate panel open and arrows showing the upload steps](/assets/img/posts/2023-03-22/ad-app-1.webp){: width="640"}
 
 The certificate is needed to confirm that the application that wants to receive data from Key Vault is really our application and it has an installed certificate (You can also see how to add a certificate to Azure App Service in the previous article).
 
 And so we have a new registered Active Directory App, in order to get data from Key Vault we will need more information about this app.
 To start we need `Thumbprint` of our certificate, you should see it right after adding it to App Active Directory, we also need `Application (client) ID` and `Directory (tenant) ID`, for this go to the "Overview" section.
 
-![ad-app-2](/assets/img/posts/2023-03-22/ad-app-2.png){: width="640" height="480"}
+![The Overview page of the registered app, with an arrow pointing to the Application, Object, and Directory IDs](/assets/img/posts/2023-03-22/ad-app-2.webp){: width="640"}
 
 To allow our Active Directory App to retrieve secret data from Azure Key Vault, we need to create a new access policy.
 
@@ -71,8 +71,8 @@ Go back to our created Azure Key Vault, go to the "Access policies" section and 
 > Key & Secret Management - will provide access not only for reading but also for modification, deletion. If you don't need it then select only necessary permissions.
 {: .prompt-warning }
 
-![kv-access-0](/assets/img/posts/2023-03-22/kv-access-0.png){: width="640" height="480"}
-![kv-access-1](/assets/img/posts/2023-03-22/kv-access-1.png){: width="640" height="480"}
+![The Access policies section of a Key Vault, with arrows pointing to the menu item and the Create button](/assets/img/posts/2023-03-22/kv-access-0.webp){: width="640"}
+![The Create an access policy form with the Key & Secret Management template and selected key and secret permissions, and an arrow pointing to the Next button](/assets/img/posts/2023-03-22/kv-access-1.webp){: width="640"}
 
 We have configured the access policy and now we can write the code that will access our secret data.
 
