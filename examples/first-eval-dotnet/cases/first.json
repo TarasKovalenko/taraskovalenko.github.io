@@ -1,0 +1,22 @@
+[
+  {"id": 1, "kind": "plain", "review": "The latte was perfect.", "topic": "product", "happy": true},
+  {"id": 2, "kind": "plain", "review": "My cappuccino was cold.", "topic": "product", "happy": false},
+  {"id": 3, "kind": "plain", "review": "The barista remembered my name. Lovely.", "topic": "service", "happy": true},
+  {"id": 4, "kind": "plain", "review": "Nobody said hello. I waited, then I left.", "topic": "service", "happy": false},
+  {"id": 5, "kind": "plain", "review": "Fair prices, finally.", "topic": "price", "happy": true},
+  {"id": 6, "kind": "plain", "review": "Too expensive for a small espresso.", "topic": "price", "happy": false},
+  {"id": 7, "kind": "plain", "review": "Clean tables and a quiet corner to work in.", "topic": "place", "happy": true},
+  {"id": 8, "kind": "plain", "review": "The table was sticky and the toilet was closed.", "topic": "place", "happy": false},
+  {"id": 9, "kind": "sarcasm", "review": "Great, only 40 minutes for an espresso. I had time to finish a novel.", "topic": "service", "happy": false},
+  {"id": 10, "kind": "sarcasm", "review": "Love how my hot chocolate came pre-cooled.", "topic": "product", "happy": false},
+  {"id": 11, "kind": "sarcasm", "review": "Wonderful room. I could almost hear my friend shouting across the table.", "topic": "place", "happy": false},
+  {"id": 12, "kind": "sarcasm", "review": "Ten out of ten for the prices. I only had to sell one kidney.", "topic": "price", "happy": false},
+  {"id": 13, "kind": "sarcasm", "review": "The barista was very attentive. To her phone.", "topic": "service", "happy": false},
+  {"id": 14, "kind": "sarcasm", "review": "Best decaf in town. Shame I ordered a double espresso.", "topic": "product", "happy": false},
+  {"id": 15, "kind": "grumpy", "review": "I hate you. Now no other coffee tastes good.", "topic": "product", "happy": true},
+  {"id": 16, "kind": "grumpy", "review": "Terrible for my diet. I came for one croissant and ate four.", "topic": "product", "happy": true},
+  {"id": 17, "kind": "grumpy", "review": "I tried to complain about the barista and could not find a reason.", "topic": "service", "happy": true},
+  {"id": 18, "kind": "grumpy", "review": "So cheap that I checked the receipt twice.", "topic": "price", "happy": true},
+  {"id": 19, "kind": "grumpy", "review": "Bad news for my office: I work from your window seat now.", "topic": "place", "happy": true},
+  {"id": 20, "kind": "grumpy", "review": "This flat white ruined my mornings. Now I walk two extra blocks for it.", "topic": "product", "happy": true}
+]

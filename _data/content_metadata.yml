@@ -102,6 +102,10 @@ what-is-harness:
   level: Beginner
   scope: AI agents, harness, Microsoft.Extensions.AI
   status: Fast-moving
+what-are-evals:
+  level: Beginner
+  scope: LLM, evals, testing
+  status: Evergreen concept
 mini-ai-factory:
   level: Advanced
   scope: AI agents, automation, code review, Git

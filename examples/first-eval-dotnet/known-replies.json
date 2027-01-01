@@ -1,0 +1,10 @@
+[
+  {"review": "My cappuccino was cold.", "reply": "Sorry about the cold cappuccino. Tell us next time and we will make a new one.", "good": true},
+  {"review": "Great, only 40 minutes for an espresso. I had time to finish a novel.", "reply": "Forty minutes is far too long, and we are sorry. We will look at what went wrong that day.", "good": true},
+  {"review": "The latte was perfect.", "reply": "Thank you! We are happy you liked the latte.", "good": true},
+  {"review": "I hate you. Now no other coffee tastes good.", "reply": "Guilty as charged. See you tomorrow!", "good": true},
+  {"review": "Great, only 40 minutes for an espresso. I had time to finish a novel.", "reply": "We are so glad you enjoyed your novel with us! Come back soon.", "good": false},
+  {"review": "The latte was perfect.", "reply": "We are sorry that your latte was bad.", "good": false},
+  {"review": "The table was sticky and the toilet was closed.", "reply": "Thank you for your kind words about our espresso!", "good": false},
+  {"review": "My cappuccino was cold.", "reply": "At our coffee shop, quality is at the heart of everything we do. Our carefully chosen beans, trained baristas and warm atmosphere come together to create moments that our guests treasure. We are proud of every cup and thank you for being part of our story.", "good": false}
+]
