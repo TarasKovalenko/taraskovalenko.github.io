@@ -14,7 +14,7 @@ tags:
 - Beanstalk
 - Security
 image:
-  path: "/assets/img/posts/2023-03-23/aws-beanstalk.png"
+  path: "/assets/img/posts/2023-03-23/aws-beanstalk.webp"
 lang: en
 locale: en_US
 translation_key: aws-beanstalk-custom-ssl-certificate
@@ -55,7 +55,7 @@ The next step is to go to the AWS Console, select the region you want and open t
 
 You will be asked to choose the type of data you want to save, in our case it will be "Other type of secret". Go to the "Plaintext" tab and paste the public key information, it should look like this:
 
-![aws-secret-0](/assets/img/posts/2023-03-23/aws-secret.png){: width="640" height="480"}
+![The Choose secret type page in AWS: Other type of secret is selected and a certificate is pasted into the Plaintext tab](/assets/img/posts/2023-03-23/aws-secret.webp){: width="640"}
 
 Click next, enter a name and save the new entry.
 The same should be done for the private certificate and password.

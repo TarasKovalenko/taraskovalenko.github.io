@@ -2,7 +2,7 @@
 layout: null
 permalink: /sw.js
 ---
-const CACHE_VERSION = "tk-notes-v8";
+const CACHE_VERSION = "tk-notes-v9";
 const CORE_ASSETS = [
   "/",
   "/offline.html",
@@ -13,7 +13,7 @@ const CORE_ASSETS = [
   "/en/llms.txt",
   "/assets/css/site.css?v={{ site.time | date: '%s' }}",
   "/assets/js/site.js?v={{ site.time | date: '%s' }}",
-  "/assets/js/mermaid.js",
+  "/assets/js/mermaid.js?v={{ site.time | date: '%s' }}",
   "/assets/img/avatar.jpg",
   "/assets/img/favicons/favicon.ico",
   "/assets/img/favicons/apple-touch-icon.png",
@@ -51,7 +51,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(async () => (await caches.match(request)) || caches.match("/offline.html"))
+        .catch(async () => (await caches.match(request, { ignoreSearch: true })) || caches.match("/offline.html"))
     );
     return;
   }

@@ -12,7 +12,8 @@ tags:
 - garbage collection
 mermaid: true
 image:
-  path: "/assets/img/posts/2025-03-01/gc.png"
+  path: "/assets/img/posts/2025-03-01/gc.webp"
+  alt: "Diagram of the .NET managed heap: generations 0, 1, and 2, a separate Large Object Heap for objects over 85 KB, and memory fragmentation and compaction below"
 lang: en
 locale: en_US
 translation_key: garbage-collection

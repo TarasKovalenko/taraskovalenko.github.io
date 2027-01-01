@@ -241,4 +241,23 @@ Dir.glob(File.join(root, "en", "**", "*.html")).each do |page_path|
 end
 abort "Mobile table of contents is missing" unless sample_post.at_css("details[data-toc-inline] [data-toc]")
 
+[["posts", "uk"], ["en/posts", "en"]].each do |prefix, language|
+  Dir.glob(File.join(root, prefix, "*", "index.html")).each do |page_path|
+    document = Nokogiri::HTML(File.read(page_path))
+    slug = File.basename(File.dirname(page_path))
+    document.css(".article-hero img, .article-content img").each do |image|
+      abort "Image has no size, so text will jump: #{image["src"]} in #{page_path}" unless image["width"] && image["height"]
+      next if image["src"].start_with?("http")
+
+      abort "Image is over 300 KB, convert it to WebP: #{image["src"]}" if File.size(File.join(root, image["src"])) > 300_000
+    end
+    document.css(".article-content img").each do |image|
+      abort "Image needs a real description, not a file name: #{image["src"]} in #{page_path}" if image["alt"].to_s.split.size < 3
+    end
+    card = document.at_css('meta[property="og:image"]')["content"].sub(%r{\Ahttps?://[^/]+}, "")
+    abort "Social image does not exist: #{card}" unless File.file?(File.join(root, card))
+    warn "No social card for #{slug} (#{language}). Run: ruby tools/social_cards.rb" unless card.include?("/social/posts/")
+  end
+end
+
 puts "Verified #{post_sources.size} Ukrainian and #{english_post_sources.size} English articles, reciprocal language URLs, Markdown endpoints, bilingual cards, tracks, search, feeds, AI corpora, PWA files, comments, structured data, and no legacy theme output."

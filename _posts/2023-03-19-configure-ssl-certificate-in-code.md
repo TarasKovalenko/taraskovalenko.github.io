@@ -5,7 +5,7 @@ date: 2023-03-19 12:00:00 +0200
 categories: [.net, cloud, security]
 tags: [.net, ssl, tls, Azure, Azure App Service, Security]
 image:
-  path: /assets/img/posts/2023-03-19/tls-ssl.png
+  path: /assets/img/posts/2023-03-19/tls-ssl.webp
 ---
 
 З кожним днем все більше і більше компаній зазнають зламів та втрати/витоки персональних даних. В багатьох випадках це звичайний [фішинг](https://uk.wikipedia.org/wiki/%D0%A4%D1%96%D1%88%D0%B8%D0%BD%D0%B3){:target="_blank"} та неуважність користувачів, але також є багато випадків коли компанії нехтують безпекою та не проводять тестування на кібератаки ([Penetration test](https://uk.wikipedia.org/wiki/%D0%A2%D0%B5%D1%81%D1%82_%D0%BD%D0%B0_%D0%BF%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%BD%D0%B5%D0%BD%D0%BD%D1%8F){:target="_blank"}).
@@ -86,7 +86,7 @@ _-export -out_ - tkovalenko-encryption-certificate.pfx імя нашого фі�
 
 Для початку потрібно перейти на портал [Azure](https://portal.azure.com/){:target="_blank"}, вибрати потрібний App Service, після цього потрібно перейти в розділ сертифікати та завантажити ваш pfx. Натисніть Validate, якщо пароль та сертифікат коректний ви можете додати його до Azure App Service.
 
-![azure-portal](/assets/img/posts/2023-03-19/azure-portal.png){: width="1086" height="542"}
+![Розділ Certificates веб-застосунку в Azure: на панелі Add private key certificate вибрано PFX-файл, пароль і назву tkovalenko](/assets/img/posts/2023-03-19/azure-portal.webp){: width="1086"}
 > Azure не дозволить завантажити сертифікат який не захищений паролем.
 {: .prompt-warning }
 
@@ -94,7 +94,7 @@ _-export -out_ - tkovalenko-encryption-certificate.pfx імя нашого фі�
 
 Щоб це виправити потрібно перейти в розділ конфігурації та додати новий app setting, `WEBSITE_LOAD_CERTIFICATES` із значенням `*` і перезавантажити App Service.
 
-![azure-app-setting](/assets/img/posts/2023-03-19/azure-app-setting.png){: width="1086" height="542"}
+![Панель Add/Edit application setting: назва WEBSITE_LOAD_CERTIFICATES, значення *](/assets/img/posts/2023-03-19/azure-app-setting.webp){: width="1086"}
 
 ### Зчитування сертифіката із .net додатку
 
@@ -131,7 +131,7 @@ public static X509Certificate2 GetX509Certificate(string thumbprint)
 
 Щоб отримати _thumbprint_ нам потрібно перейти назад на портал [Azure](https://portal.azure.com/){:target="_blank"} вибрати наш App Service і перейти в розділ сертифікатів, та переглянути інформацію про сертифікат.
 
-![thumbprint](/assets/img/posts/2023-03-19/thumbprint.png){: width="480" height="640"}
+![Дані чинного сертифіката в Azure, стрілка вказує на поле Thumbprint](/assets/img/posts/2023-03-19/thumbprint.webp){: width="480"}
 
 ## Висновок
 ---

@@ -234,7 +234,7 @@ npx @modelcontextprotocol/inspector dotnet run
 
 MCP Inspector lets you call server methods and view their documentation.
 
-![sql-tcp-ip](/assets/img/posts/2025-04-08/mcp-inspector.png){: width="640" height="480"}
+![MCP Inspector listing the tools GetAllProjects, GetProjectsByStatus, and UpdateProjectStatus, with a successful GetAllProjects result](/assets/img/posts/2025-04-08/mcp-inspector.webp){: width="640"}
 
 ## Configuration and use of MCP in Claude Desktop
 
@@ -257,9 +257,9 @@ You can connect the MCP server to Claude Desktop. To do that:
 
 After that, Claude Desktop sees the MCP server and can call its methods.
 
-![sql-tcp-ip](/assets/img/posts/2025-04-08/mcp-1.png){: width="640" height="480"}
+![Claude Desktop, asked to show the projects, calls GetAllProjects and lists four projects with their statuses](/assets/img/posts/2025-04-08/mcp-1.webp){: width="640"}
 
-![sql-tcp-ip](/assets/img/posts/2025-04-08/mcp-2.png){: width="640" height="480"}
+![Claude Desktop finds the project in progress with GetProjectsByStatus, then changes its status to Completed with UpdateProjectStatus](/assets/img/posts/2025-04-08/mcp-2.webp){: width="640"}
 
 ## Conclusion
 

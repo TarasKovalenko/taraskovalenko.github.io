@@ -149,6 +149,11 @@
   margin-bottom: 36px;
 }
 
+/* The list is filled by site.js. */
+.no-js .toc-inline {
+  display: none;
+}
+
 .toc-inline summary {
   border-bottom: 1px solid var(--border);
   border-top: 1px solid var(--border);
@@ -230,6 +235,29 @@
 .prose-page h4 {
   font-size: 19px;
   margin: 32px 0 8px;
+}
+
+.article-content .heading-link {
+  color: var(--text-muted);
+  font-weight: 400;
+  opacity: 0;
+  text-decoration: none;
+}
+
+.article-content .heading-link:hover {
+  color: var(--accent);
+}
+
+.article-content :is(h2, h3):hover .heading-link,
+.article-content .heading-link:focus-visible {
+  opacity: 1;
+}
+
+/* No hover on touch screens, so the link stays visible there. */
+@media (hover: none) {
+  .article-content .heading-link {
+    opacity: 0.6;
+  }
 }
 
 .article-content p,

@@ -14,7 +14,7 @@ tags:
 - Azure App Service
 - Security
 image:
-  path: "/assets/img/posts/2023-03-19/tls-ssl.png"
+  path: "/assets/img/posts/2023-03-19/tls-ssl.webp"
 lang: en
 locale: en_US
 translation_key: configure-ssl-certificate-in-code
@@ -104,7 +104,7 @@ And yes, we know what TLS/SSL is, we also know how to generate our own certifica
 
 To begin with, you need to go to the [Azure](https://portal.azure.com/){:target="_blank"} portal, select the desired App Service, after that you need to go to the certificates section and download your pfx. Click Validate, if the password and certificate are correct, you can add it to Azure App Service.
 
-![azure-portal](/assets/img/posts/2023-03-19/azure-portal.png){: width="1086" height="542"}
+![The Certificates section of an Azure web app: the Add private key certificate panel with a PFX file, a password, and the name tkovalenko](/assets/img/posts/2023-03-19/azure-portal.webp){: width="1086"}
 > Azure will not allow you to download a certificate that is not password protected.
 {: .prompt-warning }
 
@@ -112,7 +112,7 @@ The certificate is uploaded to our App Service, but we can't use it yet because 
 
 To fix this, you need to go to the configuration section and add a new app setting, `WEBSITE_LOAD_CERTIFICATES` with the value `*` and restart App Service.
 
-![azure-app-setting](/assets/img/posts/2023-03-19/azure-app-setting.png){: width="1086" height="542"}
+![The Add/Edit application setting panel: name WEBSITE_LOAD_CERTIFICATES, value *](/assets/img/posts/2023-03-19/azure-app-setting.webp){: width="1086"}
 
 ### Reading the certificate from the .NET application
 
@@ -149,7 +149,7 @@ The _GetX509Certificate_ method expects the input parameter _thumbprint_ (this i
 
 To get a _thumbprint_ we need to go back to the [Azure](https://portal.azure.com/){:target="_blank"} portal select our App Service and go to the certificates section and view the certificate information.
 
-![thumbprint](/assets/img/posts/2023-03-19/thumbprint.png){: width="480" height="640"}
+![Details of a valid certificate in Azure, with an arrow pointing to the Thumbprint field](/assets/img/posts/2023-03-19/thumbprint.webp){: width="480"}
 
 ## Conclusion
 ---

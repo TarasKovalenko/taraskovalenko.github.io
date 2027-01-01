@@ -11,7 +11,7 @@ tags:
 - EF-Core
 - interceptor
 image:
-  path: "/assets/img/posts/2023-03-28/interceptor.png"
+  path: "/assets/img/posts/2023-03-28/interceptor.webp"
 lang: en
 locale: en_US
 translation_key: ef-core-interceptors

@@ -50,6 +50,25 @@ if (blocks.length) {
     diagram.viewport.innerHTML = `<p class="mermaid-status"><strong>${labels.error}</strong><br>${labels.errorHint}</p>`;
   };
 
+  // Mind maps colour each branch from a generated rainbow that the theme variables can't
+  // fully control, so the branches share one tint and only the root carries the accent.
+  const mindmapCss = (dark) => {
+    const colors = dark
+      ? { node: "#2a2446", border: "#7d6ac4", text: "#e9e7ef", root: "#a48cff", rootText: "#19171f" }
+      : { node: "#efeafd", border: "#8a72e0", text: "#1e1c24", root: "#512bd4", rootText: "#ffffff" };
+    const shapes = (scope) => ["rect", "path", "circle", "polygon"].map((shape) => `${scope} ${shape}`).join(", ");
+    return `
+      ${shapes(".mindmap-node")} { fill: ${colors.node} !important; stroke: ${colors.border} !important; stroke-width: 1px !important; }
+      .mindmap-node text { fill: ${colors.text} !important; }
+      .mindmap-node span { color: ${colors.text} !important; }
+      .mindmap-node line { stroke-width: 0 !important; }
+      [class*="section-edge"] { stroke: ${colors.border} !important; }
+      ${shapes(".mindmap-node.section-root")} { fill: ${colors.root} !important; }
+      .mindmap-node.section-root text { fill: ${colors.rootText} !important; }
+      .mindmap-node.section-root span { color: ${colors.rootText} !important; }
+    `;
+  };
+
   const render = async () => {
     if (!mermaid) return;
     generation += 1;
@@ -57,29 +76,38 @@ if (blocks.length) {
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: "strict",
-      theme: dark ? "dark" : "base",
+      theme: "base",
       fontFamily: '"Onest", system-ui, sans-serif',
+      // Same colours as _sass/_tokens.scss. Mermaid needs literal values to derive shades.
       themeVariables: dark ? {
-        background: "#17191c",
-        primaryColor: "#24272b",
-        primaryTextColor: "#f3f0e8",
-        primaryBorderColor: "#737b86",
-        lineColor: "#aeb5bf",
-        secondaryColor: "#1f3f9f",
-        tertiaryColor: "#202329",
-        noteBkgColor: "#252a31",
-        noteTextColor: "#f3f0e8"
+        darkMode: true,
+        background: "#1f1d26",
+        primaryColor: "#2a2446",
+        primaryTextColor: "#e9e7ef",
+        primaryBorderColor: "#7d6ac4",
+        lineColor: "#a29fad",
+        textColor: "#e9e7ef",
+        secondaryColor: "#2c2a33",
+        tertiaryColor: "#221f29",
+        edgeLabelBackground: "#1f1d26",
+        noteBkgColor: "#2c2a33",
+        noteBorderColor: "#3d3a45",
+        noteTextColor: "#e9e7ef"
       } : {
-        background: "#f7f5ef",
-        primaryColor: "#e8edff",
-        primaryTextColor: "#11110f",
-        primaryBorderColor: "#2458ff",
-        lineColor: "#4c5564",
-        secondaryColor: "#dfe6ff",
-        tertiaryColor: "#f0eee7",
-        noteBkgColor: "#fff7d6",
-        noteTextColor: "#11110f"
+        background: "#ffffff",
+        primaryColor: "#efeafd",
+        primaryTextColor: "#1e1c24",
+        primaryBorderColor: "#8a72e0",
+        lineColor: "#5c5966",
+        textColor: "#1e1c24",
+        secondaryColor: "#f3f2f6",
+        tertiaryColor: "#f7f8fa",
+        edgeLabelBackground: "#ffffff",
+        noteBkgColor: "#f3f2f6",
+        noteBorderColor: "#cdcad4",
+        noteTextColor: "#1e1c24"
       },
+      themeCSS: mindmapCss(dark),
       flowchart: { htmlLabels: true, curve: "basis", useMaxWidth: true },
       sequence: { useMaxWidth: true, wrap: true },
       mindmap: { useMaxWidth: true }

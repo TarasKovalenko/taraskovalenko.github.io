@@ -40,6 +40,15 @@ and should be reviewed before publishing. Add `translation_status: reviewed`
 to a finished English article so later runs do not overwrite it. Use `--force`
 only when you intentionally want to regenerate reviewed translations.
 
+To render the social preview for a new article (macOS, needs Google Chrome):
+
+```bash
+rbenv exec ruby tools/social_cards.rb
+```
+
+It renders only missing cards. Use `--force` after changing a title. An article
+without a card falls back to the shared site image.
+
 ## Content features
 
 - Ukrainian and English learning paths are configured in

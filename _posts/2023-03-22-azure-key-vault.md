@@ -5,7 +5,7 @@ date: 2023-03-22 12:00:00 +0200
 categories: [.net, cloud, security]
 tags: [.net, ssl, tls, Azure, Azure Key Vault, Security]
 image:
-  path: /assets/img/posts/2023-03-22/azure-kv.png
+  path: /assets/img/posts/2023-03-22/azure-kv.webp
 ---
 
 Під час розробки практично будь якого рішення, нам потрібно зберігати певні секретні дані. Це може буде як рядок підключення до БД з обліковими даними про користувача (логін/пароль), так і дані про платіжні системи. В кожному додатку це буде те що потрібно для виконання автоматизації тих чи інших задач.
@@ -20,13 +20,13 @@ Azure Key Vault - це хмарна сервіс, в якому ви может�
 
 Для того щоб зберегти дані в Azure Key Vault його потрібно створити, для цього перейдіть на портал [Azure](https://portal.azure.com/){:target="_blank"}, натисніть "створити новий ресурс" і виберіть "Key Vault", заповніть обов'язкові поля та натисніть створити.
 
-![kv-create](/assets/img/posts/2023-03-22/kv-create.png){: width="1086" height="542"}
+![Форма Create a key vault на порталі Azure: назва taras-kv, регіон East US, тариф Standard, стрілка вказує на кнопку Review + create](/assets/img/posts/2023-03-22/kv-create.webp){: width="1086"}
 
 За декілька секунд ваш ресурс буде створено і ви зможете почати його використовувати.
 Для збереження секретних даних у вигляді ключ -> значення, перейдіть в розділ `Secrets` та натисніть `Generate/Import`.
 
-![kv-secret-1](/assets/img/posts/2023-03-22/kv-secret-1.png){: width="640" height="480"}
-![kv-secret-2](/assets/img/posts/2023-03-22/kv-secret-2.png){: width="640" height="480"}
+![Розділ Secrets у меню Key Vault, стрілки вказують на пункт Secrets і кнопку Generate/Import](/assets/img/posts/2023-03-22/kv-secret-1.webp){: width="640"}
+![Форма Create a secret: назва my-secret-key, приховане значення, стрілка вказує на кнопку Create](/assets/img/posts/2023-03-22/kv-secret-2.webp){: width="640"}
 
 Ви також маєте можливість встановити коли дані почнуть бути активними для використання і також термін придатності, але в нашому випадку нам це не потрібно.
 
@@ -37,21 +37,21 @@ Azure Key Vault - це хмарна сервіс, в якому ви может�
 Для того щоб почати використовувати дані з Key Vault у .net додатку, який буде розгорнуто і доступний для користувачів, нам потрібно створити в `Azure Active Directory` новий додаток який буде мати доступ до сервісу де знаходяться наші секретні дані.
 Щоб це зробити перейдіть в розділ `Azure Active Directory -> App registrations` та натисніть створити нову реєстрацію.
 У вікні що появиться нам достатньо вказати імя і натиснути кнопку "зареєструвати".
-![ad-app-1](/assets/img/posts/2023-03-22/ad-app-0.png){: width="640" height="480"}
+![Форма Register an application: назва TarasApp, доступ лише для однієї організації, стрілки вказують на поле Name і кнопку Register](/assets/img/posts/2023-03-22/ad-app-0.webp){: width="640"}
 
 Після успішного створення нового Active Directory додатку нам потрібно додати SSL сертифікат, і з допомогою сертифікату ми будемо перевіряти чи можемо ми отримати доступ до секретних даних які будуть знаходитися у нас в Azure Key Vault.
 
 > Як створити сертифікат ви можете прочитати у моїй попередній статті [Використання TLS/SSL сертифікатів в .net додатку для Azure App Service](/posts/configure-ssl-certificate-in-code/)
 {: .prompt-info }
 
-![ad-app-1](/assets/img/posts/2023-03-22/ad-app-1.png){: width="640" height="480"}
+![Розділ Certificates & secrets застосунку з відкритою панеллю Upload certificate, стрілки показують кроки завантаження](/assets/img/posts/2023-03-22/ad-app-1.webp){: width="640"}
 
 Сертифікат потрібний для підтвердження того, що додаток який хоче отримати дані з Key Vault це дійсно наш додаток і він має встановлений сертифікат (_Як додати сертифікат до Azure App Service ви також можете подивитися в попередній статті_).
 
 І так у нас є новий зареєстрований Active Directory App, для того щоб отримати дані з Key Vault нам буде потрібна ще інформація про цей додаток.
 Для початку нам потрібний `Thumbprint` нашого сертифікату, ви повинні його побачити відразу після додавання його до App Active Directory, а також нам потрібні `Application (client) ID` та `Directory (tenant) ID`, для цього перейдіть в розділ "Overview".
 
-![ad-app-2](/assets/img/posts/2023-03-22/ad-app-2.png){: width="640" height="480"}
+![Сторінка Overview зареєстрованого застосунку, стрілка вказує на Application ID, Object ID і Directory ID](/assets/img/posts/2023-03-22/ad-app-2.webp){: width="640"}
 
 Щоб дозволити нашій Active Directory App отримувати секретні дані з Azure Key Vault, потрібно створити нову політику доступу.
 
@@ -60,8 +60,8 @@ Azure Key Vault - це хмарна сервіс, в якому ви может�
 > Key & Secret Management - надасть доступ не тільки на читання але також на модифікацію, видалення. Якщо вам це не потрібно тоді виберіть тільки необхідні дозволи.
 {: .prompt-warning }
 
-![kv-access-0](/assets/img/posts/2023-03-22/kv-access-0.png){: width="640" height="480"}
-![kv-access-1](/assets/img/posts/2023-03-22/kv-access-1.png){: width="640" height="480"}
+![Розділ Access policies у Key Vault, стрілки вказують на пункт меню і кнопку Create](/assets/img/posts/2023-03-22/kv-access-0.webp){: width="640"}
+![Форма Create an access policy із шаблоном Key & Secret Management і позначеними дозволами для ключів та секретів, стрілка вказує на кнопку Next](/assets/img/posts/2023-03-22/kv-access-1.webp){: width="640"}
 
 Ми налаштували політику доступу і тепер можемо написати код який буде отримувати доступ до наших секретних даних.
 

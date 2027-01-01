@@ -13,7 +13,8 @@ tags:
 - Security
 - MongoDb
 image:
-  path: "/assets/img/posts/2025-03-10/mongocryptd.png"
+  path: "/assets/img/posts/2025-03-10/mongocryptd.webp"
+  alt: "Meme: CSFLE happily reaches for MongoDB while mongocryptd.exe holds it back"
 lang: en
 locale: en_US
 translation_key: mongodb-encryption

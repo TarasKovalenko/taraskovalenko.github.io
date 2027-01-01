@@ -11,7 +11,7 @@ tags:
 - github actions
 - CI/CD
 image:
-  path: "/assets/img/posts/2024-12-25/github_actions.png"
+  path: "/assets/img/posts/2024-12-25/github_actions.webp"
 lang: en
 locale: en_US
 translation_key: github-actions
