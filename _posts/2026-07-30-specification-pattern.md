@@ -2,8 +2,8 @@
 title: "Specification Pattern у .NET: як приборкати складні EF Core запити"
 author: Taras Kovalenko
 date: 2026-07-30 09:00:00 +0300
-categories: [.net, C#, design patterns, software architecture]
-tags: [.net, C#, Entity Framework Core, Specification Pattern, DDD]
+categories: [.net, C#, architecture]
+tags: [.net, C#, Entity Framework Core, Specification Pattern, DDD, design patterns]
 mermaid: true
 ---
 

@@ -6,6 +6,7 @@ categories:
 - ".net"
 - C#
 - security
+- data
 tags:
 - ".net"
 - C#

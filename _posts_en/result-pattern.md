@@ -5,12 +5,11 @@ date: 2025-06-27 09:00:00.000000000 +02:00
 categories:
 - ".net"
 - C#
-- design patterns
-- software architecture
+- architecture
 tags:
 - ".net"
 - C#
-- patter
+- design patterns
 - softwarearchitecture
 lang: en
 locale: en_US

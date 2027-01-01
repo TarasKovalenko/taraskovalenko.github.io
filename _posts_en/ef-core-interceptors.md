@@ -4,12 +4,12 @@ author: Taras Kovalenko
 date: 2023-03-28 12:00:00.000000000 +02:00
 categories:
 - ".net"
-- EntityFramework
-- Interceptor
+- data
 tags:
 - ".net"
 - EntityFramework
 - EF-Core
+- interceptor
 image:
   path: "/assets/img/posts/2023-03-28/interceptor.png"
 lang: en

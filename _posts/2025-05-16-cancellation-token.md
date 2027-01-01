@@ -2,7 +2,7 @@
 title: "CancellationToken у C#: як правильно скасовувати асинхронні операції"
 author: Taras Kovalenko
 date: 2025-05-16 09:00:00 +0200
-categories: [.net, C#, Threading]
+categories: [.net, C#, performance]
 tags: [.net, C#, threading, CancellationToken]
 ---
 

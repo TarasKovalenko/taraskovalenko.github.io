@@ -21,7 +21,7 @@ layout: default
           <li>
             <span class="path-step">{{ forloop.index }}</span>
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            <small>{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} {% if is_en %}min{% else %}хв{% endif %}</small>
+            <small>{{ post.reading_minutes }} {% if is_en %}min{% else %}хв{% endif %}</small>
           </li>
         {% endfor %}
       </ol>

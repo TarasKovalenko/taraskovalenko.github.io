@@ -1,5 +1,6 @@
 - id: dotnet-runtime
   title: .NET Runtime & Performance
+  short_title: "Runtime"
   description: From code generation and collections to GC, async, cancellation, and the CLR/JIT runtime.
   level: Intermediate → Advanced
   accent: runtime
@@ -13,6 +14,7 @@
 
 - id: architecture
   title: Architecture & Resilience
+  short_title: "Architecture"
   description: A practical track through interception, distributed transactions, SOLID, validation, and explicit error modeling.
   level: Intermediate
   accent: architecture
@@ -26,6 +28,7 @@
 
 - id: cloud-security
   title: Cloud, Security & Delivery
+  short_title: "Cloud"
   description: Certificates, secrets, containers, encryption, gateways, and CI/CD for production environments.
   level: Practical
   accent: cloud
@@ -41,6 +44,7 @@
 
 - id: ai-engineering
   title: AI Engineering
+  short_title: "AI"
   description: Protocols, security, and integration patterns for AI-native .NET systems.
   level: Emerging
   accent: ai

@@ -2,7 +2,7 @@
 title: "ConfigureAwait у .NET: коли він потрібен, а коли ні"
 author: Taras Kovalenko
 date: 2025-03-03 09:00:00 +0200
-categories: [.net, C#, performance, asynchronous programming]
+categories: [.net, C#, performance]
 tags: [.net, C#, async, await, synchronizationContext, task, threading]
 mermaid: true
 ---

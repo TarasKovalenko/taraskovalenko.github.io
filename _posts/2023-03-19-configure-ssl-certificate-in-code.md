@@ -2,7 +2,7 @@
 title: Використання TLS/SSL сертифікатів в .net додатку для Azure App Service
 author: Taras Kovalenko
 date: 2023-03-19 12:00:00 +0200
-categories: [.net, azure, tls/ssl, security]
+categories: [.net, cloud, security]
 tags: [.net, ssl, tls, Azure, Azure App Service, Security]
 image:
   path: /assets/img/posts/2023-03-19/tls-ssl.png

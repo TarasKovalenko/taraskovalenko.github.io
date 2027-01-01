@@ -26,6 +26,21 @@ module ContentIntelligence
     Array(values).map { |value| value.to_s.downcase.strip }.reject(&:empty?)
   end
 
+  WORDS_PER_MINUTE = 200
+
+  # Counts prose only. Takes the Markdown source, because rendered HTML adds
+  # markup and code line numbers to the word count.
+  def reading_minutes(markdown)
+    prose = markdown
+      .gsub(/^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[ \t]*$/m, " ")
+      .gsub(/<!--.*?-->/m, " ")
+      .gsub(/<[^>\n]+>/, " ")
+      .gsub(/^\{:.*\}[ \t]*$/, " ")
+      .gsub(/!?\[([^\]]*)\]\([^)]*\)(\{:[^}]*\})?/, '\1')
+    words = prose.scan(/[[:alnum:]][[:alnum:]'’.\-]*/).length
+    [(words / WORDS_PER_MINUTE.to_f).ceil, 1].max
+  end
+
   class Generator < Jekyll::Generator
     safe true
     priority :low
@@ -43,6 +58,7 @@ module ContentIntelligence
       attach_learning_paths(site, en_by_slug, "learning_paths_en")
       attach_related_posts(uk_posts)
       attach_related_posts(en_posts)
+      add_archive_redirects(site)
 
       site.config["posts_by_slug"] = uk_by_slug
       site.config["english_posts"] = en_posts
@@ -56,6 +72,7 @@ module ContentIntelligence
         slug = ContentIntelligence.slug_for(post)
         post.data["content_meta"] = metadata.fetch(slug, {})
         post.data["source_slug"] = slug
+        post.data["reading_minutes"] = ContentIntelligence.reading_minutes(post.content)
         post.data["lang"] = language
         post.data["markdown_url"] = "#{url_prefix}/#{slug}/index.md"
       end
@@ -94,14 +111,26 @@ module ContentIntelligence
       end
     end
 
+    def add_archive_redirects(site)
+      site.data.fetch("archive_redirects", {}).each do |type, slugs|
+        slugs.each do |old_slug, new_slug|
+          page = Jekyll::PageWithoutAFile.new(site, site.source, "#{type}/#{old_slug}", "index.html")
+          page.data.merge!("layout" => "redirect", "redirect_to" => "/#{type}/#{new_slug}/", "sitemap" => false)
+          site.pages << page
+        end
+      end
+    end
+
+    # The neighbouring track steps already have their own links under the article.
     def attach_related_posts(posts)
       posts.each do |post|
         categories = ContentIntelligence.normalized(post.data["categories"])
         tags = ContentIntelligence.normalized(post.data["tags"])
         path_id = post.data.dig("learning_path", "id")
+        neighbours = %w[previous_post next_post].map { |key| post.data.dig("learning_path", key) }
 
         ranked = posts.filter_map do |candidate|
-          next if candidate == post
+          next if candidate == post || neighbours.include?(candidate)
 
           candidate_categories = ContentIntelligence.normalized(candidate.data["categories"])
           candidate_tags = ContentIntelligence.normalized(candidate.data["tags"])

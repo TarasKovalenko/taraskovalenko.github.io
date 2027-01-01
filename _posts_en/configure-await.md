@@ -6,7 +6,6 @@ categories:
 - ".net"
 - C#
 - performance
-- asynchronous programming
 tags:
 - ".net"
 - C#

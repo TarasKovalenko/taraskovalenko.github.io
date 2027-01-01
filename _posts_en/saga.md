@@ -4,13 +4,11 @@ author: Taras Kovalenko
 date: 2025-02-15 09:00:00.000000000 +02:00
 categories:
 - ".net"
-- design patterns
-- transaction management
+- architecture
 - C#
-- software architecture
 tags:
 - ".net"
-- patter
+- design patterns
 - transaction
 - C#
 - saga

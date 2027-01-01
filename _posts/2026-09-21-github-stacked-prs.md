@@ -2,8 +2,8 @@
 title: "GitHub Stacked PRs: як не топити команду в pull request на 47 файлів"
 author: Taras Kovalenko
 date: 2026-09-21 11:00:00 +0300
-categories: [git, github, engineering practices]
-tags: [git, github, code review, stacked prs, workflow, developer experience]
+categories: [engineering practices]
+tags: [Git, github, Code Review, stacked prs, workflow, developer experience]
 mermaid: true
 ---
 

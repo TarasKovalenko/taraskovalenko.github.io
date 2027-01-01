@@ -6,7 +6,7 @@ categories:
 - ".net"
 - C#
 - performance
-- Architecture
+- architecture
 tags:
 - ".net"
 - C#

@@ -2,7 +2,7 @@
 title: Використання TLS/SSL сертифікатів в .net додатку для AWS Beanstalk
 author: Taras Kovalenko
 date: 2023-03-23 12:00:00 +0200
-categories: [.net, aws, security]
+categories: [.net, cloud, security]
 tags: [.net, ssl, tls, AWS, Beanstalk, Security]
 image:
   path: /assets/img/posts/2023-03-23/aws-beanstalk.png

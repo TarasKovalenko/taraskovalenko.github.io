@@ -71,7 +71,7 @@ end
 %w[404.html feed.xml llms.txt llms-full.txt offline.html paths/index.html robots.txt sitemap.xml sw.js].each do |endpoint|
   abort "Missing generated endpoint: /#{endpoint}" unless File.file?(File.join(root, endpoint))
 end
-%w[en/index.html en/feed.xml en/llms.txt en/llms-full.txt en/paths/index.html].each do |endpoint|
+%w[en/index.html en/feed.xml en/llms.txt en/llms-full.txt en/paths/index.html en/about/index.html].each do |endpoint|
   abort "Missing generated English endpoint: /#{endpoint}" unless File.file?(File.join(root, endpoint))
 end
 abort "Full LLM corpus is unexpectedly small" if File.size(File.join(root, "llms-full.txt")) < 100_000
@@ -111,6 +111,8 @@ sw_source = File.read(File.join(root, "sw.js"))
 sw_stylesheet_entry = sw_source[%r{"(/assets/css/site\.css[^"]*)"}, 1]
 abort "Service worker is not precaching the versioned stylesheet URL" unless sw_stylesheet_entry
 abort "Service worker precache URL does not match the homepage stylesheet URL: #{sw_stylesheet_entry.inspect} vs #{stylesheet_href.inspect}" unless sw_stylesheet_entry == stylesheet_href
+script_src = home.at_css('script[src*="/assets/js/site.js"]')&.[]("src")
+abort "Site script URL must be versioned and precached" unless script_src&.include?("?v=") && sw_source.include?("\"#{script_src}\"")
 abort "Header brand mark should be removed" if home.at_css(".brand-mark")
 abort "Footer archive link is missing" unless home.at_css('.site-footer a[href="/archives/"]')
 abort "Footer RSS link is missing" unless home.at_css('.site-footer a[href="/feed.xml"]')
@@ -199,6 +201,8 @@ end
 
 Dir.glob(File.join(root, "categories", "*", "index.html")).each do |category_page_path|
   category_page = Nokogiri::HTML(File.read(category_page_path))
+  next if category_page.at_css('meta[http-equiv="refresh"]')
+
   actual_count = category_page.css(".simple-post-list a").size
   expected_text = "#{actual_count} #{uk_article_word(actual_count)}"
   hero_text = category_page.at_css(".page-hero p")&.text&.strip
@@ -212,5 +216,29 @@ rescue ArgumentError
   false
 end
 abort "Legacy theme reference leaked into generated output: #{theme_reference}" if theme_reference
+
+archive_urls = Nokogiri::HTML(File.read(File.join(root, "tags", "index.html"))).css(".tag-cloud a").map { |link| link["href"] } +
+  categories_page.css(".taxonomy-card").map { |link| link["href"] }
+category_pages = Dir.glob(File.join(root, "categories", "*", "index.html")).reject { |path| File.read(path).include?('http-equiv="refresh"') }
+abort "Topics page and _data/category_names.yml do not match the categories in use" unless categories_page.css(".taxonomy-card").size == category_pages.size
+duplicate_archives = archive_urls.tally.select { |_, count| count > 1 }.keys
+abort "Categories or tags share a URL, so one hides the other: #{duplicate_archives.join(", ")}" if duplicate_archives.any?
+
+track_ids = home.css("[data-filter]").map { |button| button["data-filter"] } - ["all"]
+[home, english_home].each do |document|
+  abort "An article matches no home filter" unless document.css("[data-article]").all? { |entry| track_ids.include?(entry["data-track"]) }
+end
+
+home_minutes = home.css("[data-article]").to_h { |entry| [entry.at_css("a")["href"], entry.at_css(".entry-meta").text[/(\d+) хв/, 1]] }
+paths_page.css(".path-card li").each do |step|
+  href = step.at_css("a")["href"]
+  abort "Reading time differs between pages: #{href}" unless step.at_css("small").text[/\d+/] == home_minutes[href]
+end
+
+Dir.glob(File.join(root, "en", "**", "*.html")).each do |page_path|
+  leaked = Nokogiri::HTML(File.read(page_path)).css('a[href^="/categories/"], a[href^="/tags/"], a[href="/archives/"], a[href="/about/"]:not([hreflang])')
+  abort "English page links to a Ukrainian-only page: #{page_path} #{leaked.first["href"]}" if leaked.any?
+end
+abort "Mobile table of contents is missing" unless sample_post.at_css("details[data-toc-inline] [data-toc]")
 
 puts "Verified #{post_sources.size} Ukrainian and #{english_post_sources.size} English articles, reciprocal language URLs, Markdown endpoints, bilingual cards, tracks, search, feeds, AI corpora, PWA files, comments, structured data, and no legacy theme output."

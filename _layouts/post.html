@@ -16,11 +16,10 @@ layout: default
   {% assign primary_category = page.categories | first %}
   {% assign primary_category_slug = primary_category | slugify %}
   {% assign primary_category_name = site.data.category_names[primary_category] | default: primary_category %}
-  {% assign reading_minutes = content | number_of_words | divided_by: 200 | plus: 1 %}
   <header class="article-header shell-narrow">
     <h1>{{ page.title }}</h1>
     <div class="article-meta">
-      <p class="article-meta-line"><a class="article-category" href="{{ '/categories/' | append: primary_category_slug | append: '/' | relative_url }}">{{ primary_category_name }}</a>, <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-long.html date=page.date %}</time>, {{ reading_minutes }} {% if is_en %}min read{% else %}хв читання{% endif %}{% if page.content_meta.level %}, <span data-level>{{ page.content_meta.level }}</span>{% endif %}</p>
+      <p class="article-meta-line">{% if is_en %}{{ primary_category_name }}{% else %}<a class="article-category" href="{{ '/categories/' | append: primary_category_slug | append: '/' | relative_url }}">{{ primary_category_name }}</a>{% endif %}, <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-long.html date=page.date %}</time>, {{ page.reading_minutes }} {% if is_en %}min read{% else %}хв читання{% endif %}{% if page.content_meta.level %}, <span data-level>{{ page.content_meta.level }}</span>{% endif %}</p>
       {% if page.translation_url %}
         <a class="article-language-switch" href="{{ page.translation_url | relative_url }}" hreflang="{{ page.translation_lang }}">{% if is_en %}Читати українською{% else %}Read in English{% endif %}</a>
       {% endif %}
@@ -38,6 +37,11 @@ layout: default
       <img src="{{ page.image.path | relative_url }}" alt="{{ page.title | escape }}" loading="lazy" decoding="async">
     </figure>
   {% endif %}
+
+  <details class="toc-inline shell-narrow" data-toc-inline hidden>
+    <summary>{% if is_en %}In this article{% else %}У цій статті{% endif %}</summary>
+    <nav class="toc" aria-label="{% if is_en %}Table of contents{% else %}Зміст статті{% endif %}" data-toc></nav>
+  </details>
 
   <div class="article-layout">
     <aside class="article-toc">
@@ -58,6 +62,7 @@ layout: default
         {% include icon.html name="share" class="ui-share" %}
       </button>
       <button class="icon-button" type="button" data-copy-link aria-label="{% if is_en %}Copy link{% else %}Скопіювати посилання{% endif %}">{% include icon.html name="link" class="ui-link" %}</button>
+      <span class="share-status" role="status" data-share-status></span>
     </div>
     <div class="article-tools" role="group" aria-label="{% if is_en %}Article tools{% else %}Інструменти статті{% endif %}">
       <button type="button" data-copy-markdown data-markdown-url="{{ page.markdown_url | relative_url }}">{% if is_en %}Copy Markdown{% else %}Копіювати Markdown{% endif %}</button>
@@ -95,7 +100,7 @@ layout: default
             {% assign related_category_name = site.data.category_names[related_category] | default: related_category %}
             <a href="{{ related.url | relative_url }}">
               <strong>{{ related.title }}</strong>
-              <span>{{ related_category_name }}, {{ related.content | number_of_words | divided_by: 200 | plus: 1 }} {% if is_en %}min{% else %}хв{% endif %}</span>
+              <span>{{ related_category_name }}, {{ related.reading_minutes }} {% if is_en %}min{% else %}хв{% endif %}</span>
             </a>
           {% endfor %}
         </div>
@@ -106,9 +111,10 @@ layout: default
       <div>
         <h2>Taras Kovalenko</h2>
         <p>{% if is_en %}Software engineer. I write about the decisions and trade-offs behind systems that hold up in production.{% else %}Software engineer. Пишу про рішення й компроміси, на яких тримаються системи в продакшні.{% endif %}</p>
-        <a href="{{ '/about/' | relative_url }}">{% if is_en %}More about me{% else %}Більше про мене{% endif %}</a>
+        <a href="{% if is_en %}{{ '/en/about/' | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}">{% if is_en %}More about me{% else %}Більше про мене{% endif %}</a>
       </div>
     </div>
+    {% unless page.learning_path %}
     <nav class="post-navigation pair-nav" aria-label="{% if is_en %}Other articles{% else %}Інші статті{% endif %}">
       {% if page.previous %}
         <a href="{{ page.previous.url | relative_url }}"><span>{% if is_en %}Previous article{% else %}Попередня стаття{% endif %}</span><strong>{{ page.previous.title }}</strong></a>
@@ -117,6 +123,7 @@ layout: default
         <a class="nav-next" href="{{ page.next.url | relative_url }}"><span>{% if is_en %}Next article{% else %}Наступна стаття{% endif %}</span><strong>{{ page.next.title }}</strong></a>
       {% endif %}
     </nav>
+    {% endunless %}
     <section class="comments" aria-labelledby="comments-title">
       <h2 id="comments-title">{% if is_en %}Discussion{% else %}Обговорення{% endif %}</h2>
       {% if jekyll.environment == 'production' and site.comments.provider == 'utterances' %}

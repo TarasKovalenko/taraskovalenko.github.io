@@ -1,34 +1,13 @@
 # Display names for post categories.
-# Keys must match the raw category strings exactly as written in post front matter
-# (case as-is); templates look these up and fall back to the raw value when a
-# category isn't listed here. URLs/slugs and data-topics still use the raw value.
+# Keys must match the raw category strings exactly as written in post front matter;
+# the Topics page lists them in this order, and the site check fails if one is missing.
+# Keep this list short: a category is a broad topic, anything narrower is a tag.
 ".net": ".NET"
 "AI": "AI"
-"Application Gateway": "Application Gateway"
-"Architecture": "Architecture"
+"architecture": "Architecture"
 "C#": "C#"
-"CI/CD": "CI/CD"
-"EntityFramework": "EntityFramework"
-"GC": "GC"
-"Git": "Git"
-"GitHub": "GitHub"
-"Interceptor": "Interceptor"
-"MCP": "MCP"
-"Roslyn": "Roslyn"
-"SOLID": "SOLID"
-"Source Generator": "Source Generator"
-"Threading": "Threading"
-"Tips": "Tips"
-"asynchronous programming": "Asynchronous Programming"
-"aws": "AWS"
-"azure": "Azure"
-"design patterns": "Design Patterns"
-"performance": "Performance"
-"performance optimization": "Performance Optimization"
-"security": "Security"
-"software architecture": "Software Architecture"
-"tls/ssl": "TLS/SSL"
-"transaction management": "Transaction Management"
-"git": "Git"
-"github": "GitHub"
+"cloud": "Cloud"
+"data": "Data"
 "engineering practices": "Engineering Practices"
+"performance": "Performance"
+"security": "Security"

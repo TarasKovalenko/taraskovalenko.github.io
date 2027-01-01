@@ -2,7 +2,7 @@
 title: Підключення до локально встановленого SQL Server з Docker контейнера
 author: Taras Kovalenko
 date: 2023-09-09 12:00:00 +0200
-categories: [.net, EntityFramework, Interceptor]
+categories: [.net, data]
 tags: [.net, SQLServer, Docker]
 image:
   path: /assets/img/posts/2023-09-09/docker.jpeg

@@ -2,7 +2,7 @@
 title: "Frozen Collections у .NET 8: швидке читання ціною повільного створення"
 author: Taras Kovalenko
 date: 2025-02-16 09:00:00 +0200
-categories: [.net, performance, C#, performance optimization]
+categories: [.net, performance, C#]
 tags: [.net, performance, collections, C#, immutable, frozenCollections]
 ---
 

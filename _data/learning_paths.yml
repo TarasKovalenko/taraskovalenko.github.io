@@ -1,5 +1,6 @@
 - id: dotnet-runtime
   title: .NET Runtime & Performance
+  short_title: "Runtime"
   description: Від генерації коду й колекцій до GC, async, cancellation та роботи CLR/JIT.
   level: Intermediate → Advanced
   accent: runtime
@@ -13,6 +14,7 @@
 
 - id: architecture
   title: Architecture & Resilience
+  short_title: "Архітектура"
   description: Практичний маршрут через interception, distributed transactions, SOLID і явне моделювання помилок.
   level: Intermediate
   accent: architecture
@@ -26,6 +28,7 @@
 
 - id: cloud-security
   title: Cloud, Security & Delivery
+  short_title: "Cloud"
   description: Сертифікати, secrets, containers, encryption, gateways і CI/CD для production-середовищ.
   level: Practical
   accent: cloud
@@ -41,6 +44,7 @@
 
 - id: ai-engineering
   title: AI Engineering
+  short_title: "AI"
   description: Стартовий маршрут про протоколи й integration patterns для AI-native .NET систем. Нові матеріали додаватимуться сюди.
   level: Emerging
   accent: ai

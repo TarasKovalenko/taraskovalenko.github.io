@@ -2,8 +2,8 @@
 title: "Result Pattern у .NET: обробка помилок без винятків і null"
 author: Taras Kovalenko
 date: 2025-06-27 09:00:00 +0200
-categories: [.net, C#, design patterns, software architecture]
-tags: [.net, C#, patter, softwarearchitecture]
+categories: [.net, C#, architecture]
+tags: [.net, C#, design patterns, softwarearchitecture]
 ---
 
 Обробка помилок і відсутніх значень завжди була однією з найскладніших частин розробки. .NET-розробники звикли покладатися на винятки (exceptions) для помилкових ситуацій і на null-значення для відсутніх даних. Є інший, функціональний підхід - `Result Pattern`: він явно моделює успішний і неуспішний результат операції без винятків і null-значень.

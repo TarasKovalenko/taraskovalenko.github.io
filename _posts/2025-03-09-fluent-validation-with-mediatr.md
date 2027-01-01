@@ -2,8 +2,8 @@
 title: "Валідація запитів із FluentValidation, MediatR та IResult"
 author: Taras Kovalenko
 date: 2025-03-09 09:00:00 +0200
-categories: [.net, C#, performance, software architecture, GC]
-tags: [.net, C#, FluentValidation, Minimal API, pipeline, clean architecture, patter]
+categories: [.net, C#, performance, architecture]
+tags: [.net, C#, FluentValidation, Minimal API, pipeline, clean architecture, design patterns]
 ---
 
 У .NET додатках валідацію запитів часто будують на зв'язці `FluentValidation` та `MediatR`.

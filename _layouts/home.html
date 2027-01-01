@@ -26,10 +26,9 @@ layout: default
 <section class="home-ledger" id="latest" aria-label="{% if is_en %}Articles{% else %}Статті{% endif %}">
   <div class="filter-bar shell" role="group" aria-label="{% if is_en %}Article filters{% else %}Фільтр статей{% endif %}">
     <button class="filter-chip is-active" type="button" aria-pressed="true" data-filter="all">{% if is_en %}All articles{% else %}Усі статті{% endif %}</button>
-    <button class="filter-chip" type="button" aria-pressed="false" data-filter=".net">.NET</button>
-    <button class="filter-chip" type="button" aria-pressed="false" data-filter="ai">AI</button>
-    <button class="filter-chip" type="button" aria-pressed="false" data-filter="architecture">{% if is_en %}Architecture{% else %}Архітектура{% endif %}</button>
-    <button class="filter-chip" type="button" aria-pressed="false" data-filter="cloud">Cloud</button>
+    {% for path in home_paths %}
+      <button class="filter-chip" type="button" aria-pressed="false" data-filter="{{ path.id }}">{{ path.short_title | escape }}</button>
+    {% endfor %}
   </div>
 
   <div class="ledger shell" data-articles-grid>
@@ -43,13 +42,12 @@ layout: default
           <div class="year-entries">
         {% assign current_year = year %}
       {% endif %}
-      {% assign reading_minutes = post.content | number_of_words | divided_by: 200 | plus: 1 %}
       <article class="entry"
                data-article
-               data-topics="{{ post.categories | join: ' ' | downcase }} {{ post.tags | join: ' ' | downcase }}">
+               data-track="{{ post.learning_path.id }}">
         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
         <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
-        <span class="entry-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{% include date-long.html date=post.date year=false %}</time>, {{ reading_minutes }} {% if is_en %}min read{% else %}хв читання{% endif %}</span>
+        <span class="entry-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{% include date-long.html date=post.date year=false %}</time>, {{ post.reading_minutes }} {% if is_en %}min read{% else %}хв читання{% endif %}</span>
       </article>
       {% if forloop.last %}</div></section>{% endif %}
     {% endfor %}

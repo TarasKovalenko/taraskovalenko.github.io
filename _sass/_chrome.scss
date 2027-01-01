@@ -157,8 +157,25 @@
   gap: 8px 20px;
 }
 
+.footer-inner a {
+  display: inline-block;
+  min-height: 24px;
+}
+
 .footer-inner a:hover {
   color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .footer-inner nav {
+    gap: 0 24px;
+  }
+
+  .footer-inner a {
+    align-items: center;
+    display: inline-flex;
+    min-height: 44px;
+  }
 }
 
 /* Search dialog (markup in _includes/search.html, results rendered by site.js) */
