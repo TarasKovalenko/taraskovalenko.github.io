@@ -5,12 +5,10 @@ date: 2025-02-23 09:00:00.000000000 +02:00
 categories:
 - ".net"
 - C#
-- SOLID
-- software architecture
-- design patterns
+- architecture
 tags:
 - ".net"
-- patter
+- design patterns
 - C#
 - microservices
 - softwarearchitecture

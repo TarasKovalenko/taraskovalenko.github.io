@@ -5,14 +5,14 @@ date: 2026-07-30 09:00:00.000000000 +03:00
 categories:
 - ".net"
 - C#
-- design patterns
-- software architecture
+- architecture
 tags:
 - ".net"
 - C#
 - Entity Framework Core
 - Specification Pattern
 - DDD
+- design patterns
 mermaid: true
 lang: en
 locale: en_US

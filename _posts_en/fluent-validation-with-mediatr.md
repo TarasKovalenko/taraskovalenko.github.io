@@ -6,8 +6,7 @@ categories:
 - ".net"
 - C#
 - performance
-- software architecture
-- GC
+- architecture
 tags:
 - ".net"
 - C#
@@ -15,7 +14,7 @@ tags:
 - Minimal API
 - pipeline
 - clean architecture
-- patter
+- design patterns
 lang: en
 locale: en_US
 translation_key: fluent-validation-with-mediatr

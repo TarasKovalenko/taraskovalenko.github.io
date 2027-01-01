@@ -6,7 +6,6 @@ categories:
 - ".net"
 - performance
 - C#
-- performance optimization
 tags:
 - ".net"
 - performance

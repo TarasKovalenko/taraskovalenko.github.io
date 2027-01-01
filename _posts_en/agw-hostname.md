@@ -5,8 +5,7 @@ date: 2025-04-25 09:00:00.000000000 +02:00
 categories:
 - ".net"
 - C#
-- azure
-- Application Gateway
+- cloud
 tags:
 - ".net"
 - C#

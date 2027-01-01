@@ -32,10 +32,21 @@ for path in "$@"; do
       else
         flags+=(--blink-settings=preferredColorScheme=1)
       fi
+      url="http://localhost:$PORT$path"
+      window=$width
+      # Chrome lays pages out at 500px or wider, so phone widths render in a centred iframe.
+      if ((width < 500)); then
+        window=500
+        url="data:text/html,<body style='margin:0'><iframe src='$url' style='border:0;display:block;margin:auto;width:${width}px;height:2400px'></iframe>"
+      fi
+      shot="$OUT_DIR/$name-$width-$theme.png"
       "$CHROME" --headless=new --disable-gpu --hide-scrollbars ${flags[@]+"${flags[@]}"} \
-        --window-size="$width,2400" \
-        --screenshot="$OUT_DIR/$name-$width-$theme.png" \
-        "http://localhost:$PORT$path" >/dev/null 2>&1
+        --window-size="$window,2400" \
+        --screenshot="$shot" \
+        "$url" >/dev/null 2>&1
+      if ((width < 500)); then
+        sips --cropToHeightWidth 2400 "$width" "$shot" >/dev/null
+      fi
     done
   done
 done

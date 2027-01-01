@@ -6,7 +6,6 @@ categories:
 - ".net"
 - C#
 - AI
-- MCP
 tags:
 - ".net"
 - C#

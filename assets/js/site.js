@@ -5,48 +5,46 @@
   const ui = isEnglish ? {
     lightTheme: "Use light theme",
     darkTheme: "Use dark theme",
-    loading: "LOADING...",
-    retry: "TRY AGAIN",
+    loading: "Loading...",
+    retry: "Try again",
     closeMenu: "Close menu",
     openMenu: "Open menu",
     recent: "Recent searches",
     repeatSearch: "Search again",
     quickCommands: "Quick commands",
     tracks: "Topic tracks",
-    guidedLearning: "Guided learning →",
+    guidedLearning: "Articles in reading order",
     topics: "Browse topics",
-    categories: "Categories and technologies →",
-    changeTheme: "Change theme",
+    categories: "Categories and technologies",
+    changeTheme: "Light / dark theme",
     noResults: "Nothing found. Try another technology or topic.",
     copy: "Copy",
     copied: "Copied",
     error: "Error",
     linkCopied: "Link copied",
-    copyLink: "Copy link",
     copyLinkFailed: "Unable to copy link",
     markdownCopied: "Markdown copied",
     markdownFailed: "Unable to copy"
   } : {
     lightTheme: "Увімкнути світлу тему",
     darkTheme: "Увімкнути темну тему",
-    loading: "ЗАВАНТАЖЕННЯ...",
-    retry: "СПРОБУВАТИ ЩЕ РАЗ",
+    loading: "Завантаження...",
+    retry: "Спробувати ще раз",
     closeMenu: "Закрити меню",
     openMenu: "Відкрити меню",
     recent: "Недавні запити",
     repeatSearch: "Повторити пошук",
     quickCommands: "Швидкі команди",
     tracks: "Тематичні треки",
-    guidedLearning: "Guided learning →",
+    guidedLearning: "Статті в порядку читання",
     topics: "Переглянути теми",
-    categories: "Категорії та технології →",
-    changeTheme: "Змінити тему",
+    categories: "Категорії та технології",
+    changeTheme: "Світла / темна тема",
     noResults: "Нічого не знайдено. Спробуйте іншу технологію або тему.",
     copy: "Копіювати",
     copied: "Скопійовано",
     error: "Помилка",
     linkCopied: "Посилання скопійовано",
-    copyLink: "Скопіювати посилання",
     copyLinkFailed: "Не вдалося скопіювати посилання",
     markdownCopied: "Markdown скопійовано",
     markdownFailed: "Не вдалося скопіювати"
@@ -205,8 +203,8 @@
       <div class="search-group">
         <span>${ui.quickCommands}</span>
         <a id="search-option-paths" role="option" data-search-option href="${isEnglish ? "/en/paths/" : "/paths/"}"><strong>${ui.tracks}</strong><small>${ui.guidedLearning}</small></a>
-        <a id="search-option-categories" role="option" data-search-option href="/categories/"><strong>${ui.topics}</strong><small>${ui.categories}</small></a>
-        <button id="search-option-theme" role="option" type="button" data-search-option data-search-command="theme"><strong>${ui.changeTheme}</strong><small>Light / dark mode</small></button>
+        ${isEnglish ? "" : `<a id="search-option-categories" role="option" data-search-option href="/categories/"><strong>${ui.topics}</strong><small>${ui.categories}</small></a>`}
+        <button id="search-option-theme" role="option" type="button" data-search-option data-search-command="theme"><strong>${ui.changeTheme}</strong><small>${root.dataset.theme === "dark" ? ui.lightTheme : ui.darkTheme}</small></button>
       </div>`;
     activeSearchIndex = -1;
     searchInput?.removeAttribute("aria-activedescendant");
@@ -300,8 +298,8 @@
             <p>${highlightMatch(item.textContent.trim(), tokens)}</p>
           </a>`).join("")
       : `<p class="search-hint">${ui.noResults}</p>`;
-    activeSearchIndex = -1;
-    searchInput.removeAttribute("aria-activedescendant");
+    // The best match is preselected, so Enter opens it.
+    setActiveSearchOption(0);
   };
 
   searchInput?.addEventListener("input", (event) => renderSearch(event.target.value));
@@ -312,7 +310,7 @@
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActiveSearchOption(activeSearchIndex - 1);
-    } else if (event.key === "Enter" && activeSearchIndex >= 0) {
+    } else if (event.key === "Enter" && !event.isComposing && activeSearchIndex >= 0) {
       event.preventDefault();
       const option = searchOptions()[activeSearchIndex];
       rememberSearch(searchInput.value);
@@ -351,10 +349,7 @@
       const filter = button.dataset.filter;
       let visible = 0;
       articles.forEach((article) => {
-        const topics = article.dataset.topics;
-        const show = filter === "all"
-          || topics.includes(filter)
-          || (filter === "cloud" && ["azure", "aws", "application gateway"].some((topic) => topics.includes(topic)));
+        const show = filter === "all" || article.dataset.track === filter;
         article.hidden = !show;
         if (show) visible += 1;
       });
@@ -363,36 +358,59 @@
   });
 
   const articleContent = document.querySelector("[data-article-content]");
-  const toc = document.querySelector("[data-toc]");
-  if (articleContent && toc) {
-    const headings = [...articleContent.querySelectorAll("h2, h3")];
+  const tocs = [...document.querySelectorAll("[data-toc]")];
+  const headings = articleContent ? [...articleContent.querySelectorAll("h2, h3")] : [];
+  if (headings.length && tocs.length) {
     headings.forEach((heading, index) => {
       if (!heading.id) heading.id = `section-${index + 1}`;
-      const link = document.createElement("a");
-      link.href = `#${heading.id}`;
-      link.textContent = heading.textContent;
-      link.className = heading.tagName === "H3" ? "toc-h3" : "toc-h2";
-      toc.appendChild(link);
+      tocs.forEach((toc) => {
+        const link = document.createElement("a");
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent;
+        link.className = heading.tagName === "H3" ? "toc-h3" : "toc-h2";
+        toc.appendChild(link);
+      });
     });
 
-    if ("IntersectionObserver" in window) {
-      const links = [...toc.querySelectorAll("a")];
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((link) => {
-            const active = link.getAttribute("href") === `#${entry.target.id}`;
-            link.classList.toggle("is-active", active);
-            if (active) {
-              link.setAttribute("aria-current", "true");
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          });
-        });
-      }, { rootMargin: "-18% 0px -72% 0px" });
-      headings.forEach((heading) => observer.observe(heading));
+    const inlineToc = document.querySelector("[data-toc-inline]");
+    if (inlineToc) {
+      inlineToc.hidden = false;
+      // Collapse before the browser jumps, so the target is measured in the final layout.
+      inlineToc.addEventListener("click", (event) => {
+        if (event.target.closest("a")) inlineToc.open = false;
+      });
     }
+
+    // The current section is the last heading above the reading line.
+    const readingLine = 120;
+    let currentHeading = null;
+    let tocFrame = 0;
+    const updateToc = () => {
+      tocFrame = 0;
+      const current = headings.findLast((heading) => heading.getBoundingClientRect().top <= readingLine) || null;
+      if (current === currentHeading) return;
+      currentHeading = current;
+      tocs.forEach((toc) => toc.querySelectorAll("a").forEach((link, index) => {
+        const active = headings[index] === current;
+        link.classList.toggle("is-active", active);
+        if (active) {
+          link.setAttribute("aria-current", "true");
+          const wrap = link.closest(".toc-wrap");
+          if (wrap) {
+            const offset = link.getBoundingClientRect().top - wrap.getBoundingClientRect().top;
+            if (offset < 0 || offset + link.offsetHeight > wrap.clientHeight) wrap.scrollTop += offset - wrap.clientHeight / 2;
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }));
+    };
+    const scheduleToc = () => {
+      if (!tocFrame) tocFrame = requestAnimationFrame(updateToc);
+    };
+    document.addEventListener("scroll", scheduleToc, { passive: true });
+    window.addEventListener("resize", scheduleToc);
+    updateToc();
   }
 
   const languageNames = {
@@ -484,32 +502,36 @@
     updateProgress();
   }
 
-  document.querySelector("[data-share]")?.addEventListener("click", async () => {
+  const shareStatus = document.querySelector("[data-share-status]");
+  let shareStatusTimer = 0;
+  const showShareStatus = (message) => {
+    if (!shareStatus) return;
+    shareStatus.textContent = message;
+    clearTimeout(shareStatusTimer);
+    shareStatusTimer = setTimeout(() => { shareStatus.textContent = ""; }, 2500);
+  };
+  const copyPageLink = async () => {
     try {
-      if (navigator.share) {
-        await navigator.share({ title: document.title, url: location.href });
-      } else {
-        await writeClipboard(location.href);
-      }
+      await writeClipboard(location.href);
+      showShareStatus(ui.linkCopied);
+    } catch {
+      showShareStatus(ui.copyLinkFailed);
+    }
+  };
+
+  document.querySelector("[data-share]")?.addEventListener("click", async () => {
+    if (!navigator.share) {
+      await copyPageLink();
+      return;
+    }
+    try {
+      await navigator.share({ title: document.title, url: location.href });
     } catch (error) {
-      if (error?.name !== "AbortError") console.error("Unable to share this page.", error);
+      if (error?.name !== "AbortError") await copyPageLink();
     }
   });
 
-  document.querySelector("[data-copy-link]")?.addEventListener("click", async (event) => {
-    const button = event.currentTarget;
-    try {
-      await writeClipboard(location.href);
-      button.classList.add("is-copied");
-      button.setAttribute("aria-label", ui.linkCopied);
-      setTimeout(() => {
-        button.classList.remove("is-copied");
-        button.setAttribute("aria-label", ui.copyLink);
-      }, 1400);
-    } catch {
-      button.setAttribute("aria-label", ui.copyLinkFailed);
-    }
-  });
+  document.querySelector("[data-copy-link]")?.addEventListener("click", copyPageLink);
 
   document.querySelector("[data-copy-markdown]")?.addEventListener("click", async (event) => {
     const button = event.currentTarget;

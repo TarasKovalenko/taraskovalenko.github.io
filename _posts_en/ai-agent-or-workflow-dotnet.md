@@ -2,7 +2,7 @@
 title: "AI Agent or Deterministic Workflow: What to Pick in .NET"
 author: Taras Kovalenko
 date: 2026-09-21 10:00:00 +0300
-categories: [.net, C#, AI, software architecture]
+categories: [.net, C#, AI, architecture]
 tags: [.net, C#, AI, AI Agents, Microsoft.Extensions.AI, Agent Framework, Architecture]
 mermaid: true
 lang: en

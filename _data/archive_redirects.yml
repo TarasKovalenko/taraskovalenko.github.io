@@ -1,0 +1,25 @@
+# Retired category and tag slugs, so links to the old archive pages keep working.
+categories:
+  application-gateway: cloud
+  asynchronous-programming: performance
+  aws: cloud
+  azure: cloud
+  ci-cd: engineering-practices
+  design-patterns: architecture
+  entityframework: data
+  gc: performance
+  git: engineering-practices
+  github: engineering-practices
+  interceptor: data
+  mcp: ai
+  performance-optimization: performance
+  roslyn: performance
+  software-architecture: architecture
+  solid: architecture
+  source-generator: performance
+  threading: performance
+  tips: engineering-practices
+  tls-ssl: security
+  transaction-management: architecture
+tags:
+  patter: design-patterns

@@ -3,15 +3,13 @@ title: "Your first CI/CD workflow for .NET 8 in GitHub Actions"
 author: Taras Kovalenko
 date: 2024-12-25 12:00:00.000000000 +02:00
 categories:
-- Git
-- GitHub
-- CI/CD
-- Tips
+- engineering practices
 tags:
 - github
 - tips
-- git
+- Git
 - github actions
+- CI/CD
 image:
   path: "/assets/img/posts/2024-12-25/github_actions.png"
 lang: en

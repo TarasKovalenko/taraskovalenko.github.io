@@ -5,7 +5,6 @@ date: 2025-03-01 09:00:00.000000000 +02:00
 categories:
 - ".net"
 - C#
-- GC
 - performance
 tags:
 - ".net"

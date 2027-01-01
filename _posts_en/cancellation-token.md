@@ -5,7 +5,7 @@ date: 2025-05-16 09:00:00.000000000 +02:00
 categories:
 - ".net"
 - C#
-- Threading
+- performance
 tags:
 - ".net"
 - C#

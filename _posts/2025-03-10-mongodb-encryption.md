@@ -2,7 +2,7 @@
 title: Шифрування в MongoDB - aбо чому я перейшов на іншу базу даних
 author: Taras Kovalenko
 date: 2025-03-10 09:00:00 +0200
-categories: [.net, C#, security]
+categories: [.net, C#, security, data]
 tags: [.net, C#, Security, MongoDb]
 image:
   path: /assets/img/posts/2025-03-10/mongocryptd.png

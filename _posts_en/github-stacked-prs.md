@@ -3,13 +3,11 @@ title: "GitHub Stacked PRs: how to stop drowning your team in a 47-file pull req
 author: Taras Kovalenko
 date: 2026-09-21 11:00:00 +0300
 categories:
-- git
-- github
 - engineering practices
 tags:
-- git
+- Git
 - github
-- code review
+- Code Review
 - stacked prs
 - workflow
 - developer experience

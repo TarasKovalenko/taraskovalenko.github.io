@@ -4,8 +4,7 @@ author: Taras Kovalenko
 date: 2023-03-19 12:00:00.000000000 +02:00
 categories:
 - ".net"
-- azure
-- tls/ssl
+- cloud
 - security
 tags:
 - ".net"

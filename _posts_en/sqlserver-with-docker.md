@@ -4,8 +4,7 @@ author: Taras Kovalenko
 date: 2023-09-09 12:00:00.000000000 +02:00
 categories:
 - ".net"
-- EntityFramework
-- Interceptor
+- data
 tags:
 - ".net"
 - SQLServer

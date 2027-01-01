@@ -2,7 +2,7 @@
 title: "Безпечний MCP Server на ASP.NET Core: OAuth 2.1, scopes та token audience"
 author: Taras Kovalenko
 date: 2026-09-21 09:00:00 +0300
-categories: [.net, C#, AI, MCP, security]
+categories: [.net, C#, AI, security]
 tags: [.net, C#, ASP.NET Core, AI, MCP, OAuth 2.1, Security]
 mermaid: true
 ---

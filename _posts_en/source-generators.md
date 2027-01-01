@@ -4,8 +4,7 @@ author: Taras Kovalenko
 date: 2025-01-02 12:00:00.000000000 +02:00
 categories:
 - ".net"
-- Roslyn
-- Source Generator
+- performance
 - C#
 tags:
 - ".net"

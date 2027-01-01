@@ -2,8 +2,8 @@
 title: Перехоплювачі в Entity Framework Core
 author: Taras Kovalenko
 date: 2023-03-28 12:00:00 +0200
-categories: [.net, EntityFramework, Interceptor]
-tags: [.net, EntityFramework, EF-Core]
+categories: [.net, data]
+tags: [.net, EntityFramework, EF-Core, interceptor]
 image:
   path: /assets/img/posts/2023-03-28/interceptor.png
 ---
