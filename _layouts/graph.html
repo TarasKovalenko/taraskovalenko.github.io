@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign is_en = false %}
+{% if page.lang == 'en' %}{% assign is_en = true %}{% endif %}
+{% assign graph = site.data.graph.uk %}
+{% if is_en %}{% assign graph = site.data.graph.en %}{% endif %}
+<section class="page-hero">
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.description }}</p>
+</section>
+<div class="graph-page shell">
+  <p class="graph-info" data-graph-info>{% if is_en %}Point at a dot to see its connections. Drag the dots if you like.{% else %}Наведіть на точку, щоб побачити її зв'язки. Точки можна тягати.{% endif %}</p>
+  <div class="graph" data-graph>
+    <svg data-graph-canvas role="group" aria-label="{{ page.title }}"></svg>
+    <div class="graph-zoom">
+      <button type="button" data-graph-zoom="1.5" aria-label="{% if is_en %}Zoom in{% else %}Наблизити{% endif %}">+</button>
+      <button type="button" data-graph-zoom="0.667" aria-label="{% if is_en %}Zoom out{% else %}Віддалити{% endif %}">-</button>
+    </div>
+  </div>
+  <ul class="graph-legend">
+    <li class="is-topic">{% if is_en %}topic{% else %}тема{% endif %}</li>
+    <li class="is-article">{% if is_en %}article{% else %}стаття{% endif %}</li>
+    <li class="is-link">{% if is_en %}link in the text{% else %}посилання в тексті{% endif %}</li>
+    <li class="is-shared">{% if is_en %}shared topic{% else %}спільна тема{% endif %}</li>
+  </ul>
+  <noscript><p>{% if is_en %}The graph needs JavaScript. All articles are also listed in the <a class="text-link" href="/en/paths/">topic tracks</a>.{% else %}Для графа потрібен JavaScript. Усі статті також є в <a class="text-link" href="/paths/">тематичних треках</a>.{% endif %}</p></noscript>
+  <script type="application/json" data-graph-source>{{ graph | jsonify | replace: '</', '<\/' }}</script>
+</div>
+<script src="{{ '/assets/js/graph.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

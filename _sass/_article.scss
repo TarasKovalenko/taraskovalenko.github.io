@@ -86,7 +86,7 @@
 /* Layout: the TOC hangs in the margin column, the body runs in the text column. */
 .article-layout {
   display: grid;
-  grid-template-columns: var(--margin) minmax(0, var(--measure));
+  grid-template-columns: var(--margin) minmax(0, 1fr);
   margin-inline: auto;
   width: var(--shell);
 }
@@ -94,6 +94,11 @@
 .article-content {
   grid-column: 2;
   min-width: 0;
+}
+
+/* Text keeps a readable line length; these run to the edge of the page column. */
+.article-content > :not(.code-frame, .highlighter-rouge, pre, table, .mermaid-figure) {
+  max-width: var(--measure);
 }
 
 .article-toc {

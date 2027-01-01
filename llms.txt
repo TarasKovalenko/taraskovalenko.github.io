@@ -16,6 +16,7 @@ developer experience і те, як AI застосовується в розро
 - [Архів]({{ '/archives/' | absolute_url }})
 - [Категорії]({{ '/categories/' | absolute_url }})
 - [Тематичні треки]({{ '/paths/' | absolute_url }})
+- [Граф статей]({{ '/graph/' | absolute_url }})
 - [RSS]({{ '/feed.xml' | absolute_url }})
 - [Повний Markdown-корпус]({{ '/llms-full.txt' | absolute_url }})
 - [English edition]({{ '/en/' | absolute_url }})

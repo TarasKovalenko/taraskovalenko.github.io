@@ -114,6 +114,10 @@ module ContentIntelligence
       attach_related_posts(uk_posts)
       attach_related_posts(en_posts)
       add_archive_redirects(site)
+      site.data["graph"] = {
+        "uk" => article_graph(site, uk_by_slug, "/posts/"),
+        "en" => article_graph(site, en_by_slug, "/en/posts/")
+      }
 
       site.config["posts_by_slug"] = uk_by_slug
       site.config["english_posts"] = en_posts
@@ -176,6 +180,31 @@ module ContentIntelligence
           site.pages << page
         end
       end
+    end
+
+    # Nearly every article has these topics, so as graph hubs they would connect everything.
+    BROAD_TOPICS = [".net", "C#"].freeze
+
+    # Nodes are articles and topics. Edges are links written in the article text ("link")
+    # and topic membership ("topic").
+    def article_graph(site, posts_by_slug, url_prefix)
+      names = site.data.fetch("category_names", {})
+      topics = posts_by_slug.values.flat_map { |post| post.data["categories"] }.uniq - BROAD_TOPICS
+      topic_nodes = topics.sort.map { |topic| { "id" => "topic:#{topic}", "kind" => "topic", "title" => names.fetch(topic, topic) } }
+      article_nodes = posts_by_slug.map do |slug, post|
+        { "id" => slug, "kind" => "article", "title" => post.data["title"], "url" => post.url, "minutes" => post.data["reading_minutes"] }
+      end
+
+      links = posts_by_slug.flat_map do |slug, post|
+        targets = post.content.scan(/#{Regexp.escape("](#{url_prefix}")}([a-z0-9-]+)/).flatten.uniq
+        targets.select { |target| target != slug && posts_by_slug.key?(target) }.map { |target| [slug, target].sort }
+      end
+      link_edges = links.uniq.map { |from, to| { "source" => from, "target" => to, "kind" => "link" } }
+      topic_edges = posts_by_slug.flat_map do |slug, post|
+        (post.data["categories"] - BROAD_TOPICS).map { |topic| { "source" => slug, "target" => "topic:#{topic}", "kind" => "topic" } }
+      end
+
+      { "nodes" => topic_nodes + article_nodes, "edges" => topic_edges + link_edges }
     end
 
     # The neighbouring track steps already have their own links under the article.
